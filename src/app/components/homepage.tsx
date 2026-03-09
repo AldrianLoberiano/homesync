@@ -23,8 +23,8 @@ const features = [
     icon: ClipboardList,
     title: "Chore Tracking",
     desc: "Assign and track daily, weekly, or monthly chores for each family member with automatic recurring schedules.",
-    color: "bg-indigo-50 text-indigo-600",
-    border: "border-indigo-100",
+    color: "bg-red-50 text-red-600",
+    border: "border-red-100",
   },
   {
     icon: ShoppingCart,
@@ -107,7 +107,7 @@ export function Homepage() {
             </button>
             <NavLink
               to="/dashboard"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors text-[14px] font-medium shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-red-600 text-white rounded-xl hover:bg-red-700 transition-colors text-[14px] font-medium shadow-sm"
             >
               Open App
               <ArrowRight className="w-4 h-4" />
@@ -119,19 +119,16 @@ export function Homepage() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gray-50 dark:bg-gray-950" />
-        {/* Decorative blobs */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-indigo-100/40 blur-3xl -translate-y-1/3 translate-x-1/3 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-violet-100/40 blur-3xl translate-y-1/3 -translate-x-1/3 pointer-events-none" />
         <div className="relative max-w-6xl mx-auto px-6 py-20 lg:py-32">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-100 text-indigo-700 text-[12px] font-medium mb-6 border border-indigo-200/50">
-                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-100 text-red-700 text-[12px] font-medium mb-6 border border-red-200/50">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                 Live household management
               </div>
               <h1 className="text-[44px] lg:text-[56px] leading-[1.08] tracking-tight text-gray-900 dark:text-white mb-6 font-bold">
                 Keep your home<br />
-                <span className="text-indigo-600">
+                <span className="text-red-600">
                   running smoothly
                 </span>
               </h1>
@@ -142,7 +139,7 @@ export function Homepage() {
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                 <NavLink
                   to="/dashboard"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-all text-[15px] font-medium shadow-md hover:shadow-lg"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-red-600 text-white rounded-xl hover:bg-red-700 transition-all text-[15px] font-medium shadow-md hover:shadow-lg"
                 >
                   Get Started Free
                   <ArrowRight className="w-4 h-4" />
@@ -204,8 +201,8 @@ export function Homepage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center mx-auto mb-2">
-                  <stat.icon className="w-5 h-5 text-indigo-600" />
+                <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center mx-auto mb-2">
+                  <stat.icon className="w-5 h-5 text-red-600" />
                 </div>
                 <p className="text-[28px] font-bold text-gray-900 dark:text-white leading-none">{stat.value}</p>
                 <p className="text-[12px] text-gray-400 dark:text-gray-500 mt-1">{stat.label}</p>
@@ -219,7 +216,7 @@ export function Homepage() {
       <section id="features" className="py-20 lg:py-28 dark:bg-gray-950">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
-            <span className="inline-block text-[11px] text-indigo-600 uppercase tracking-widest font-semibold bg-indigo-50 px-3 py-1 rounded-full mb-3 border border-indigo-100">Features</span>
+            <span className="inline-block text-[11px] text-red-600 uppercase tracking-widest font-semibold bg-red-50 px-3 py-1 rounded-full mb-3 border border-red-100">Features</span>
             <h2 className="text-[32px] lg:text-[40px] tracking-tight font-bold text-gray-900 dark:text-white mb-4">
               Everything your household needs
             </h2>
@@ -249,7 +246,7 @@ export function Homepage() {
       <section id="how-it-works" className="py-20 lg:py-28 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
-            <span className="inline-block text-[11px] text-indigo-600 uppercase tracking-widest font-semibold bg-indigo-50 px-3 py-1 rounded-full mb-3 border border-indigo-100">How It Works</span>
+            <span className="inline-block text-[11px] text-red-600 uppercase tracking-widest font-semibold bg-red-50 px-3 py-1 rounded-full mb-3 border border-red-100">How It Works</span>
             <h2 className="text-[32px] lg:text-[40px] tracking-tight font-bold text-gray-900 dark:text-white mb-4">
               Get started in minutes
             </h2>
@@ -262,13 +259,13 @@ export function Homepage() {
             {steps.map((step, i) => (
               <div key={step.num} className="relative">
                 {i < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-10 left-[calc(50%+52px)] w-[calc(100%-80px)] h-px border-t-2 border-dashed border-indigo-200 z-0" />
+                  <div className="hidden md:block absolute top-10 left-[calc(50%+52px)] w-[calc(100%-80px)] h-px border-t-2 border-dashed border-red-200 z-0" />
                 )}
                 <div className="relative z-10 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-7 text-center shadow-sm hover:shadow-md transition-shadow">
-                  <div className="w-16 h-16 rounded-2xl bg-indigo-600 flex items-center justify-center mx-auto mb-5 shadow-lg">
+                  <div className="w-16 h-16 rounded-2xl bg-red-600 flex items-center justify-center mx-auto mb-5 shadow-lg">
                     <step.icon className="w-7 h-7 text-white" />
                   </div>
-                  <span className="text-[11px] text-indigo-400 font-mono font-bold tracking-widest uppercase">{step.num}</span>
+                  <span className="text-[11px] text-red-400 font-mono font-bold tracking-widest uppercase">{step.num}</span>
                   <h3 className="text-[16px] font-semibold text-gray-900 dark:text-white mt-1 mb-2">{step.title}</h3>
                   <p className="text-[14px] text-gray-500 dark:text-gray-400 leading-relaxed">{step.desc}</p>
                 </div>
@@ -290,7 +287,7 @@ export function Homepage() {
               />
               <div className="absolute bottom-4 left-4 right-4 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-xl p-3.5 border border-white/50 dark:border-gray-700 shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center flex-shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-red-600 flex items-center justify-center flex-shrink-0">
                     <BarChart3 className="w-4 h-4 text-white" />
                   </div>
                   <div className="flex-1">
@@ -302,7 +299,7 @@ export function Homepage() {
               </div>
             </div>
             <div>
-              <span className="inline-block text-[11px] text-indigo-600 uppercase tracking-widest font-semibold bg-indigo-50 px-3 py-1 rounded-full mb-4 border border-indigo-100">Why HomeSync</span>
+              <span className="inline-block text-[11px] text-red-600 uppercase tracking-widest font-semibold bg-red-50 px-3 py-1 rounded-full mb-4 border border-red-100">Why HomeSync</span>
               <h2 className="text-[32px] tracking-tight font-bold text-gray-900 dark:text-white mb-6">
                 Built for real families
               </h2>
@@ -312,7 +309,7 @@ export function Homepage() {
                     icon: Shield,
                     title: "Family-Friendly Design",
                     desc: "Simple enough for kids, powerful enough for parents. Everyone can contribute equally.",
-                    color: "bg-indigo-50 text-indigo-600",
+                    color: "bg-red-50 text-red-600",
                   },
                   {
                     icon: Zap,
@@ -346,22 +343,19 @@ export function Homepage() {
       {/* CTA */}
       <section id="cta" className="py-20 lg:py-24">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="bg-indigo-600 rounded-3xl p-12 text-center relative overflow-hidden shadow-xl">
-            <div className="absolute inset-0 opacity-10 pointer-events-none">
-              <div className="absolute top-0 left-0 w-64 h-64 rounded-full bg-white blur-3xl" />
-              <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full bg-white blur-3xl" />
-            </div>
+          <div className="bg-red-600 rounded-3xl p-12 text-center relative overflow-hidden shadow-xl">
+
             <div className="relative">
               <Logo size={56} className="mx-auto mb-6 opacity-90" />
               <h2 className="text-[32px] lg:text-[40px] tracking-tight font-bold text-white mb-4">
                 Ready to organize your home?
               </h2>
-              <p className="text-[16px] text-indigo-200 mb-9 max-w-lg mx-auto leading-relaxed">
+              <p className="text-[16px] text-red-200 mb-9 max-w-lg mx-auto leading-relaxed">
                 Join HomeSync and make household management a team effort. No more missed bills, forgotten chores, or duplicate groceries.
               </p>
               <NavLink
                 to="/dashboard"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-indigo-700 rounded-xl hover:bg-indigo-50 transition-colors text-[16px] font-semibold shadow-lg"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-red-700 rounded-xl hover:bg-red-50 transition-colors text-[16px] font-semibold shadow-lg"
               >
                 Open Dashboard
                 <ArrowRight className="w-5 h-5" />
