@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useHousehold } from "./household-context";
-import { Plus, Trash2, Check, Filter } from "lucide-react";
+import { Plus, Trash2, Check, Filter, CalendarClock, Repeat, TrendingUp } from "lucide-react";
 
 export function ChoresPage() {
   const { chores, members, toggleChore, addChore, deleteChore } = useHousehold();
@@ -34,18 +34,63 @@ export function ChoresPage() {
     setShowAdd(false);
   };
 
+  const completedCount = chores.filter((c) => c.completed).length;
+  const completionRate = chores.length ? Math.round((completedCount / chores.length) * 100) : 0;
+
+  const scheduleStyle: Record<string, { bg: string; text: string; label: string }> = {
+    daily:   { bg: "bg-indigo-100", text: "text-indigo-700",  label: "Daily" },
+    weekly:  { bg: "bg-amber-100",  text: "text-amber-700",   label: "Weekly" },
+    monthly: { bg: "bg-emerald-100",text: "text-emerald-700", label: "Monthly" },
+  };
+
   return (
     <div className="space-y-6">
+      {/* Stats strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm flex items-center gap-4">
+          <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center">
+            <TrendingUp className="w-5 h-5 text-indigo-600" />
+          </div>
+          <div className="flex-1">
+            <p className="text-[11px] text-gray-400 uppercase tracking-wide">Completion</p>
+            <p className="text-[20px] font-bold text-gray-900">{completionRate}%</p>
+            <div className="mt-1.5 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+              <div className="h-full bg-indigo-500 rounded-full transition-all" style={{ width: `${completionRate}%` }} />
+            </div>
+          </div>
+        </div>
+        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm flex items-center gap-4">
+          <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center">
+            <CalendarClock className="w-5 h-5 text-amber-600" />
+          </div>
+          <div>
+            <p className="text-[11px] text-gray-400 uppercase tracking-wide">Pending</p>
+            <p className="text-[20px] font-bold text-gray-900">{chores.filter((c) => !c.completed).length}</p>
+            <p className="text-[11px] text-amber-600">tasks left</p>
+          </div>
+        </div>
+        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm flex items-center gap-4">
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center">
+            <Repeat className="w-5 h-5 text-emerald-600" />
+          </div>
+          <div>
+            <p className="text-[11px] text-gray-400 uppercase tracking-wide">Completed</p>
+            <p className="text-[20px] font-bold text-gray-900">{completedCount}</p>
+            <p className="text-[11px] text-emerald-600">of {chores.length} tasks</p>
+          </div>
+        </div>
+      </div>
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-[13px] text-muted-foreground">
-            {chores.filter((c) => c.completed).length} of {chores.length} completed
+          <p className="text-[13px] text-gray-500">
+            {completedCount} of {chores.length} completed
           </p>
         </div>
         <button
           onClick={() => setShowAdd(!showAdd)}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors shadow-sm shadow-indigo-200 text-[13px] font-medium"
         >
           <Plus className="w-4 h-4" />
           Add Chore
@@ -54,28 +99,26 @@ export function ChoresPage() {
 
       {/* Add form */}
       {showAdd && (
-        <div className="bg-white rounded-xl border border-border p-5 space-y-4">
-          <h3 className="text-[15px]">New Chore</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm space-y-4">
+          <h3 className="text-[15px] font-semibold text-gray-900">New Chore</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <input
-              className="px-3 py-2 rounded-lg border border-border bg-input-background text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
               placeholder="Chore title..."
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
             />
             <select
-              className="px-3 py-2 rounded-lg border border-border bg-input-background text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
               value={newAssignee}
               onChange={(e) => setNewAssignee(e.target.value)}
             >
               {members.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.name}
-                </option>
+                <option key={m.id} value={m.id}>{m.name}</option>
               ))}
             </select>
             <select
-              className="px-3 py-2 rounded-lg border border-border bg-input-background text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
               value={newSchedule}
               onChange={(e) => setNewSchedule(e.target.value as any)}
             >
@@ -84,34 +127,24 @@ export function ChoresPage() {
               <option value="monthly">Monthly</option>
             </select>
             <input
-              className="px-3 py-2 rounded-lg border border-border bg-input-background text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
               placeholder="Category..."
               value={newCategory}
               onChange={(e) => setNewCategory(e.target.value)}
             />
           </div>
           <div className="flex gap-2">
-            <button
-              onClick={handleAdd}
-              className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors text-[13px]"
-            >
-              Add
-            </button>
-            <button
-              onClick={() => setShowAdd(false)}
-              className="px-4 py-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200 transition-colors text-[13px]"
-            >
-              Cancel
-            </button>
+            <button onClick={handleAdd} className="px-5 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors text-[13px] font-medium">Add</button>
+            <button onClick={() => setShowAdd(false)} className="px-5 py-2 bg-gray-100 text-gray-600 rounded-xl hover:bg-gray-200 transition-colors text-[13px]">Cancel</button>
           </div>
         </div>
       )}
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-3">
-        <Filter className="w-4 h-4 text-muted-foreground" />
+        <Filter className="w-4 h-4 text-gray-400" />
         <select
-          className="px-3 py-1.5 rounded-lg border border-border bg-white text-[13px]"
+          className="px-3 py-1.5 rounded-xl border border-gray-200 bg-white text-[13px] focus:outline-none"
           value={filterSchedule}
           onChange={(e) => setFilterSchedule(e.target.value)}
         >
@@ -121,71 +154,71 @@ export function ChoresPage() {
           <option value="monthly">Monthly</option>
         </select>
         <select
-          className="px-3 py-1.5 rounded-lg border border-border bg-white text-[13px]"
+          className="px-3 py-1.5 rounded-xl border border-gray-200 bg-white text-[13px] focus:outline-none"
           value={filterMember}
           onChange={(e) => setFilterMember(e.target.value)}
         >
           <option value="all">All Members</option>
           {members.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.name}
-            </option>
+            <option key={m.id} value={m.id}>{m.name}</option>
           ))}
         </select>
       </div>
 
       {/* Chores list */}
-      <div className="bg-white rounded-xl border border-border overflow-hidden">
-        <div className="hidden sm:grid grid-cols-[auto_1fr_120px_100px_100px_60px] gap-4 px-5 py-3 bg-gray-50 border-b border-border text-[12px] text-muted-foreground">
-          <span className="w-6"></span>
+      <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+        <div className="hidden sm:grid grid-cols-[44px_1fr_140px_110px_110px_52px] gap-4 px-5 py-3 bg-gray-50/80 border-b border-gray-100 text-[11px] text-gray-400 uppercase tracking-wide">
+          <span></span>
           <span>Task</span>
-          <span>Assigned To</span>
+          <span>Member</span>
           <span>Schedule</span>
           <span>Category</span>
           <span></span>
         </div>
         {filtered.length === 0 ? (
-          <div className="px-5 py-10 text-center text-muted-foreground text-[13px]">
-            No chores found
+          <div className="px-5 py-14 text-center">
+            <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center mx-auto mb-3">
+              <Check className="w-6 h-6 text-gray-300" />
+            </div>
+            <p className="text-[13px] text-gray-400">No chores found</p>
           </div>
         ) : (
           filtered.map((chore) => {
             const member = members.find((m) => m.id === chore.assignedTo);
+            const ss = scheduleStyle[chore.schedule];
             return (
               <div
                 key={chore.id}
-                className="grid grid-cols-1 sm:grid-cols-[auto_1fr_120px_100px_100px_60px] gap-2 sm:gap-4 items-center px-5 py-3 border-b border-border last:border-0 hover:bg-gray-50 transition-colors"
+                className={`grid grid-cols-1 sm:grid-cols-[44px_1fr_140px_110px_110px_52px] gap-2 sm:gap-4 items-center px-5 py-3.5 border-b border-gray-50 last:border-0 hover:bg-gray-50/50 transition-colors ${chore.completed ? "opacity-60" : ""}`}
               >
                 <button
                   onClick={() => toggleChore(chore.id)}
-                  className={`w-6 h-6 rounded-md border-2 flex items-center justify-center transition-colors ${
+                  className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center transition-all ${
                     chore.completed
-                      ? "bg-indigo-600 border-indigo-600"
+                      ? "bg-indigo-600 border-indigo-600 shadow-sm shadow-indigo-200"
                       : "border-gray-300 hover:border-indigo-400"
                   }`}
                 >
-                  {chore.completed && <Check className="w-3.5 h-3.5 text-white" />}
+                  {chore.completed && <Check className="w-4 h-4 text-white" />}
                 </button>
-                <span
-                  className={`text-[13px] ${
-                    chore.completed ? "line-through text-muted-foreground" : ""
-                  }`}
-                >
+                <span className={`text-[13.5px] font-medium ${
+                  chore.completed ? "line-through text-gray-400" : "text-gray-900"
+                }`}>
                   {chore.title}
                 </span>
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center text-[10px] text-indigo-700">
+                  <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-100 to-violet-100 flex items-center justify-center text-[12px] font-semibold text-indigo-700">
                     {member?.avatar}
                   </div>
-                  <span className="text-[13px]">{member?.name}</span>
+                  <span className="text-[13px] text-gray-700">{member?.name}</span>
                 </div>
-                <span className="text-[12px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 w-fit capitalize">
-                  {chore.schedule}
+                <span className={`text-[11px] px-2.5 py-1 rounded-full font-medium w-fit ${ss?.bg} ${ss?.text}`}>
+                  {ss?.label || chore.schedule}
                 </span>
-                <span className="text-[12px] text-muted-foreground">{chore.category}</span>
+                <span className="text-[12px] text-gray-400 bg-gray-50 px-2.5 py-1 rounded-full w-fit">{chore.category}</span>
                 <button
                   onClick={() => deleteChore(chore.id)}
-                  className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors justify-self-end"
+                  className="w-9 h-9 rounded-xl hover:bg-red-50 text-gray-300 hover:text-red-500 flex items-center justify-center transition-colors justify-self-end"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
