@@ -343,19 +343,18 @@ export function Homepage() {
       {/* CTA */}
       <section id="cta" className="py-20 lg:py-24">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="bg-red-600 rounded-3xl p-12 text-center relative overflow-hidden shadow-xl">
-
+          <div className="bg-white dark:bg-gray-900 rounded-3xl p-12 text-center border border-gray-100 dark:border-gray-800 shadow-xl">
             <div className="relative">
-              <Logo size={56} className="mx-auto mb-6 opacity-90" />
-              <h2 className="text-[32px] lg:text-[40px] tracking-tight font-bold text-white mb-4">
+              <Logo size={56} className="mx-auto mb-6" />
+              <h2 className="text-[32px] lg:text-[40px] tracking-tight font-bold text-gray-900 dark:text-white mb-4">
                 Ready to organize your home?
               </h2>
-              <p className="text-[16px] text-red-200 mb-9 max-w-lg mx-auto leading-relaxed">
+              <p className="text-[16px] text-gray-500 dark:text-gray-400 mb-9 max-w-lg mx-auto leading-relaxed">
                 Join HomeSync and make household management a team effort. No more missed bills, forgotten chores, or duplicate groceries.
               </p>
               <NavLink
                 to="/dashboard"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-red-700 rounded-xl hover:bg-red-50 transition-colors text-[16px] font-semibold shadow-lg"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-red-600 text-white rounded-xl hover:bg-red-700 transition-colors text-[16px] font-semibold shadow-lg"
               >
                 Open Dashboard
                 <ArrowRight className="w-5 h-5" />
