@@ -14,7 +14,7 @@ export function Logo({ size = 36, className = "" }: { size?: number; className?:
 export function LogoText({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
-      <Logo size={36} />
+      <Logo size={52} />
     </div>
   );
 }
