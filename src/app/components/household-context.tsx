@@ -1,0 +1,191 @@
+import React, { createContext, useContext, useState, useCallback } from "react";
+
+export interface FamilyMember {
+  id: string;
+  name: string;
+  avatar: string;
+  role: string;
+}
+
+export interface Chore {
+  id: string;
+  title: string;
+  assignedTo: string;
+  schedule: "daily" | "weekly" | "monthly";
+  completed: boolean;
+  dueDate: string;
+  category: string;
+}
+
+export interface GroceryItem {
+  id: string;
+  name: string;
+  quantity: number;
+  unit: string;
+  addedBy: string;
+  purchased: boolean;
+  category: string;
+}
+
+export interface Bill {
+  id: string;
+  name: string;
+  amount: number;
+  dueDate: string;
+  category: string;
+  paid: boolean;
+  recurring: boolean;
+}
+
+export interface Notification {
+  id: string;
+  message: string;
+  type: "warning" | "info" | "success" | "error";
+  timestamp: string;
+  read: boolean;
+}
+
+interface HouseholdState {
+  members: FamilyMember[];
+  chores: Chore[];
+  groceryItems: GroceryItem[];
+  bills: Bill[];
+  notifications: Notification[];
+  toggleChore: (id: string) => void;
+  addChore: (chore: Omit<Chore, "id">) => void;
+  deleteChore: (id: string) => void;
+  toggleGroceryItem: (id: string) => void;
+  addGroceryItem: (item: Omit<GroceryItem, "id">) => void;
+  deleteGroceryItem: (id: string) => void;
+  toggleBill: (id: string) => void;
+  addBill: (bill: Omit<Bill, "id">) => void;
+  deleteBill: (id: string) => void;
+  markNotificationRead: (id: string) => void;
+}
+
+const HouseholdContext = createContext<HouseholdState | null>(null);
+
+const initialMembers: FamilyMember[] = [
+  { id: "1", name: "Maria", avatar: "M", role: "Mother" },
+  { id: "2", name: "Carlos", avatar: "C", role: "Father" },
+  { id: "3", name: "Sofia", avatar: "S", role: "Daughter" },
+  { id: "4", name: "Lucas", avatar: "L", role: "Son" },
+];
+
+const initialChores: Chore[] = [
+  { id: "1", title: "Wash Dishes", assignedTo: "3", schedule: "daily", completed: false, dueDate: "2026-03-09", category: "Kitchen" },
+  { id: "2", title: "Vacuum Living Room", assignedTo: "4", schedule: "weekly", completed: true, dueDate: "2026-03-08", category: "Living Room" },
+  { id: "3", title: "Do Laundry", assignedTo: "1", schedule: "weekly", completed: false, dueDate: "2026-03-10", category: "Laundry" },
+  { id: "4", title: "Take Out Trash", assignedTo: "2", schedule: "daily", completed: false, dueDate: "2026-03-09", category: "General" },
+  { id: "5", title: "Clean Bathroom", assignedTo: "3", schedule: "weekly", completed: false, dueDate: "2026-03-11", category: "Bathroom" },
+  { id: "6", title: "Mow the Lawn", assignedTo: "2", schedule: "monthly", completed: true, dueDate: "2026-03-07", category: "Outdoors" },
+  { id: "7", title: "Organize Pantry", assignedTo: "1", schedule: "monthly", completed: false, dueDate: "2026-03-15", category: "Kitchen" },
+  { id: "8", title: "Wipe Kitchen Counters", assignedTo: "4", schedule: "daily", completed: true, dueDate: "2026-03-09", category: "Kitchen" },
+];
+
+const initialGroceryItems: GroceryItem[] = [
+  { id: "1", name: "Rice", quantity: 2, unit: "kg", addedBy: "2", purchased: false, category: "Grains" },
+  { id: "2", name: "Milk", quantity: 3, unit: "liters", addedBy: "2", purchased: false, category: "Dairy" },
+  { id: "3", name: "Eggs", quantity: 12, unit: "pcs", addedBy: "1", purchased: true, category: "Dairy" },
+  { id: "4", name: "Chicken Breast", quantity: 1, unit: "kg", addedBy: "1", purchased: false, category: "Meat" },
+  { id: "5", name: "Broccoli", quantity: 2, unit: "pcs", addedBy: "3", purchased: false, category: "Vegetables" },
+  { id: "6", name: "Bread", quantity: 1, unit: "loaf", addedBy: "1", purchased: true, category: "Bakery" },
+  { id: "7", name: "Orange Juice", quantity: 2, unit: "liters", addedBy: "4", purchased: false, category: "Beverages" },
+  { id: "8", name: "Pasta", quantity: 3, unit: "packs", addedBy: "1", purchased: false, category: "Grains" },
+];
+
+const initialBills: Bill[] = [
+  { id: "1", name: "Electric Bill", amount: 145.50, dueDate: "2026-03-15", category: "Utilities", paid: false, recurring: true },
+  { id: "2", name: "Water Bill", amount: 62.00, dueDate: "2026-03-20", category: "Utilities", paid: false, recurring: true },
+  { id: "3", name: "Internet", amount: 79.99, dueDate: "2026-03-12", category: "Services", paid: false, recurring: true },
+  { id: "4", name: "Netflix", amount: 15.99, dueDate: "2026-03-05", category: "Entertainment", paid: true, recurring: true },
+  { id: "5", name: "Rent", amount: 1800.00, dueDate: "2026-03-01", category: "Housing", paid: true, recurring: true },
+  { id: "6", name: "Car Insurance", amount: 210.00, dueDate: "2026-03-18", category: "Insurance", paid: false, recurring: true },
+];
+
+const initialNotifications: Notification[] = [
+  { id: "1", message: "Electric Bill due in 6 days ($145.50)", type: "warning", timestamp: "2026-03-09T08:00:00", read: false },
+  { id: "2", message: "Internet bill due in 3 days ($79.99)", type: "error", timestamp: "2026-03-09T08:00:00", read: false },
+  { id: "3", message: "Carlos added Rice and Milk to grocery list", type: "info", timestamp: "2026-03-09T07:30:00", read: false },
+  { id: "4", message: "Sofia completed: Vacuum Living Room", type: "success", timestamp: "2026-03-08T18:00:00", read: true },
+  { id: "5", message: "Rent payment confirmed", type: "success", timestamp: "2026-03-01T10:00:00", read: true },
+];
+
+let nextId = 100;
+
+export function HouseholdProvider({ children }: { children: React.ReactNode }) {
+  const [chores, setChores] = useState(initialChores);
+  const [groceryItems, setGroceryItems] = useState(initialGroceryItems);
+  const [bills, setBills] = useState(initialBills);
+  const [notifications, setNotifications] = useState(initialNotifications);
+
+  const toggleChore = useCallback((id: string) => {
+    setChores((prev) => prev.map((c) => (c.id === id ? { ...c, completed: !c.completed } : c)));
+  }, []);
+
+  const addChore = useCallback((chore: Omit<Chore, "id">) => {
+    setChores((prev) => [...prev, { ...chore, id: String(nextId++) }]);
+  }, []);
+
+  const deleteChore = useCallback((id: string) => {
+    setChores((prev) => prev.filter((c) => c.id !== id));
+  }, []);
+
+  const toggleGroceryItem = useCallback((id: string) => {
+    setGroceryItems((prev) => prev.map((i) => (i.id === id ? { ...i, purchased: !i.purchased } : i)));
+  }, []);
+
+  const addGroceryItem = useCallback((item: Omit<GroceryItem, "id">) => {
+    setGroceryItems((prev) => [...prev, { ...item, id: String(nextId++) }]);
+  }, []);
+
+  const deleteGroceryItem = useCallback((id: string) => {
+    setGroceryItems((prev) => prev.filter((i) => i.id !== id));
+  }, []);
+
+  const toggleBill = useCallback((id: string) => {
+    setBills((prev) => prev.map((b) => (b.id === id ? { ...b, paid: !b.paid } : b)));
+  }, []);
+
+  const addBill = useCallback((bill: Omit<Bill, "id">) => {
+    setBills((prev) => [...prev, { ...bill, id: String(nextId++) }]);
+  }, []);
+
+  const deleteBill = useCallback((id: string) => {
+    setBills((prev) => prev.filter((b) => b.id !== id));
+  }, []);
+
+  const markNotificationRead = useCallback((id: string) => {
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
+  }, []);
+
+  return (
+    <HouseholdContext.Provider
+      value={{
+        members: initialMembers,
+        chores,
+        groceryItems,
+        bills,
+        notifications,
+        toggleChore,
+        addChore,
+        deleteChore,
+        toggleGroceryItem,
+        addGroceryItem,
+        deleteGroceryItem,
+        toggleBill,
+        addBill,
+        deleteBill,
+        markNotificationRead,
+      }}
+    >
+      {children}
+    </HouseholdContext.Provider>
+  );
+}
+
+export function useHousehold() {
+  const ctx = useContext(HouseholdContext);
+  if (!ctx) throw new Error("useHousehold must be used within HouseholdProvider");
+  return ctx;
+}
