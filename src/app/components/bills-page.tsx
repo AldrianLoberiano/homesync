@@ -64,41 +64,41 @@ export function BillsPage() {
     <div className="space-y-6">
       {/* Summary cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center">
               <CheckCircle2 className="w-5 h-5 text-emerald-600" />
             </div>
-            <span className="text-[11px] text-gray-400">{paidPct}% paid</span>
+            <span className="text-[11px] text-gray-400 dark:text-gray-500">{paidPct}% paid</span>
           </div>
-          <p className="text-[11px] text-gray-400 uppercase tracking-wide">Paid</p>
-          <p className="text-[24px] font-bold text-gray-900">${totalPaid.toFixed(2)}</p>
-          <div className="mt-2 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+          <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">Paid</p>
+          <p className="text-[24px] font-bold text-gray-900 dark:text-white">${totalPaid.toFixed(2)}</p>
+          <div className="mt-2 h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
             <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${paidPct}%` }} />
           </div>
         </div>
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center">
               <AlertTriangle className="w-5 h-5 text-red-500" />
             </div>
             <span className="text-[11px] text-red-400">{bills.filter((b) => !b.paid).length} bills</span>
           </div>
-          <p className="text-[11px] text-gray-400 uppercase tracking-wide">Unpaid</p>
-          <p className="text-[24px] font-bold text-gray-900">${totalUnpaid.toFixed(2)}</p>
-          <div className="mt-2 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+          <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">Unpaid</p>
+          <p className="text-[24px] font-bold text-gray-900 dark:text-white">${totalUnpaid.toFixed(2)}</p>
+          <div className="mt-2 h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
             <div className="h-full bg-red-400 rounded-full" style={{ width: `${100 - paidPct}%` }} />
           </div>
         </div>
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm">
           <div className="flex items-center justify-between mb-3">
             <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center">
               <DollarSign className="w-5 h-5 text-indigo-600" />
             </div>
-            <span className="text-[11px] text-gray-400">{bills.length} bills total</span>
+            <span className="text-[11px] text-gray-400 dark:text-gray-500">{bills.length} bills total</span>
           </div>
-          <p className="text-[11px] text-gray-400 uppercase tracking-wide">Total</p>
-          <p className="text-[24px] font-bold text-gray-900">${(totalPaid + totalUnpaid).toFixed(2)}</p>
+          <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">Total</p>
+          <p className="text-[24px] font-bold text-gray-900 dark:text-white">${(totalPaid + totalUnpaid).toFixed(2)}</p>
           <div className="mt-2 h-1.5 bg-gray-100 rounded-full overflow-hidden">
             <div className="h-full bg-indigo-500 rounded-full" style={{ width: "100%" }} />
           </div>
@@ -107,7 +107,7 @@ export function BillsPage() {
 
       {/* Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex gap-2 bg-white border border-gray-100 rounded-xl p-1 shadow-sm w-fit">
+        <div className="flex gap-2 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-xl p-1 shadow-sm w-fit">
           {(["all", "unpaid", "paid"] as const).map((f) => (
             <button
               key={f}
@@ -115,7 +115,7 @@ export function BillsPage() {
               className={`px-4 py-1.5 rounded-lg text-[13px] capitalize transition-all font-medium ${
                 filter === f
                   ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-gray-500 hover:text-gray-900"
+                  : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
               }`}
             >
               {f}
@@ -133,17 +133,17 @@ export function BillsPage() {
 
       {/* Add form */}
       {showAdd && (
-        <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm space-y-4">
-          <h3 className="text-[15px] font-semibold text-gray-900">New Bill</h3>
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm space-y-4">
+          <h3 className="text-[15px] font-semibold text-gray-900 dark:text-white">New Bill</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <input
-              className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
               placeholder="Bill name..."
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
             />
             <input
-              className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
               placeholder="Amount"
               type="number"
               step="0.01"
@@ -151,13 +151,13 @@ export function BillsPage() {
               onChange={(e) => setNewAmount(e.target.value)}
             />
             <input
-              className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
               type="date"
               value={newDueDate}
               onChange={(e) => setNewDueDate(e.target.value)}
             />
             <select
-              className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
               value={newCategory}
               onChange={(e) => setNewCategory(e.target.value)}
             >
@@ -171,7 +171,7 @@ export function BillsPage() {
           </div>
           <div className="flex gap-2">
             <button onClick={handleAdd} className="px-5 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors text-[13px] font-medium">Add</button>
-            <button onClick={() => setShowAdd(false)} className="px-5 py-2 bg-gray-100 text-gray-600 rounded-xl hover:bg-gray-200 transition-colors text-[13px]">Cancel</button>
+            <button onClick={() => setShowAdd(false)} className="px-5 py-2 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-[13px]">Cancel</button>
           </div>
         </div>
       )}
@@ -191,8 +191,8 @@ export function BillsPage() {
           return (
             <div
               key={bill.id}
-              className={`bg-white rounded-2xl border p-5 flex flex-col sm:flex-row sm:items-center gap-4 transition-all hover:shadow-md ${
-                isOverdue ? "border-red-200 bg-red-50/20" : isUrgent ? "border-amber-200 bg-amber-50/20" : "border-gray-100 shadow-sm"
+              className={`bg-white dark:bg-gray-900 rounded-2xl border p-5 flex flex-col sm:flex-row sm:items-center gap-4 transition-all hover:shadow-md ${
+                isOverdue ? "border-red-200 dark:border-red-900/40 bg-red-50/20 dark:bg-red-900/10" : isUrgent ? "border-amber-200 dark:border-amber-900/40 bg-amber-50/20 dark:bg-amber-900/10" : "border-gray-100 dark:border-gray-800 shadow-sm"
               }`}
             >
               <div className="flex items-center gap-4 flex-1 min-w-0">
@@ -204,7 +204,7 @@ export function BillsPage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2 mb-0.5">
                     <h4 className={`text-[14px] font-semibold ${
-                      bill.paid ? "line-through text-gray-400" : "text-gray-900"
+                      bill.paid ? "line-through text-gray-400" : "text-gray-900 dark:text-white"
                     }`}>
                       {bill.name}
                     </h4>
@@ -217,13 +217,13 @@ export function BillsPage() {
                       {bill.category}
                     </span>
                   </div>
-                  <p className="text-[12px] text-gray-400">Due {bill.dueDate}</p>
+                  <p className="text-[12px] text-gray-400 dark:text-gray-500">Due {bill.dueDate}</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 sm:gap-5 flex-shrink-0">
                 <div className="text-right">
-                  <p className="text-[20px] font-bold text-gray-900">${bill.amount.toFixed(2)}</p>
+                  <p className="text-[20px] font-bold text-gray-900 dark:text-white">${bill.amount.toFixed(2)}</p>
                   {bill.paid ? (
                     <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-medium">
                       <CheckCircle2 className="w-3 h-3" /> Paid
@@ -243,7 +243,7 @@ export function BillsPage() {
                   className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
                     bill.paid
                       ? "bg-emerald-100 text-emerald-600 hover:bg-emerald-200"
-                      : "bg-gray-100 text-gray-400 hover:bg-emerald-50 hover:text-emerald-600"
+                      : "bg-gray-100 dark:bg-gray-800 text-gray-400 hover:bg-emerald-50 hover:text-emerald-600"
                   }`}
                 >
                   {bill.paid ? <CheckCircle2 className="w-5 h-5" /> : <Clock className="w-5 h-5" />}
