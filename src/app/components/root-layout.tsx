@@ -64,13 +64,13 @@ export function RootLayout() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800 flex flex-col transition-transform duration-200 shadow-xl lg:shadow-none ${
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800 flex flex-col transition-transform duration-200 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
         {/* Sidebar header */}
         <div className="relative px-5 py-5 border-b border-gray-100 dark:border-gray-800 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 to-violet-600 opacity-[0.06]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-red-600 to-red-600 opacity-[0.06]" />
           <NavLink to="/" className="flex items-center gap-2">
             <LogoText />
           </NavLink>
@@ -92,13 +92,16 @@ export function RootLayout() {
               className={({ isActive }) =>
                 `group flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-[13.5px] relative ${
                   isActive
-                    ? "bg-indigo-600 text-white shadow-sm shadow-indigo-200"
+                    ? "bg-red-600 text-white shadow-sm"
                     : "text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
                 }`
               }
             >
               {({ isActive }) => (
-                <>
+                <>  
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/60" />
+                  )}
                   <span
                     className={`flex items-center justify-center w-7 h-7 rounded-lg transition-all ${
                       isActive
@@ -109,9 +112,6 @@ export function RootLayout() {
                     <item.icon className={`w-4 h-4 ${isActive ? "text-white" : "text-gray-500 dark:text-gray-400"}`} />
                   </span>
                   <span>{item.label}</span>
-                  {isActive && (
-                    <span className="ml-auto w-1.5 h-1.5 rounded-full bg-white/60" />
-                  )}
                 </>
               )}
             </NavLink>
@@ -197,7 +197,7 @@ export function RootLayout() {
                           <button
                             key={n.id}
                             className={`w-full text-left px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${
-                              !n.read ? "bg-indigo-50/20 dark:bg-indigo-900/10" : ""
+                              !n.read ? "bg-red-50/20 dark:bg-red-900/10" : ""
                             }`}
                             onClick={() => markNotificationRead(n.id)}
                           >
@@ -212,7 +212,7 @@ export function RootLayout() {
                                     {cfg.label}
                                   </span>
                                   {!n.read && (
-                                    <span className="text-[10px] text-indigo-500">New</span>
+                                    <span className="text-[10px] text-red-500">New</span>
                                   )}
                                 </div>
                               </div>
@@ -229,7 +229,7 @@ export function RootLayout() {
             {/* Header user */}
             <div className="flex items-center gap-2.5 pl-2 ml-1 border-l border-gray-100 dark:border-gray-800">
               <div className="relative">
-                <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-[13px] font-semibold">
+                <div className="w-9 h-9 rounded-xl bg-red-600 flex items-center justify-center text-white text-[13px] font-semibold">
                   M
                 </div>
                 <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-white dark:border-gray-900 rounded-full" />
