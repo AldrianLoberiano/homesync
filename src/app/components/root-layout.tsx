@@ -8,9 +8,11 @@ import {
   Bell,
   Menu,
   X,
-  ArrowLeft,
+  Home,
+  Moon,
+  Sun,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useHousehold } from "./household-context";
 import { LogoText } from "./logo";
 
@@ -32,6 +34,12 @@ const notifTypeConfig = {
 export function RootLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("darkMode") === "true");
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
+    localStorage.setItem("darkMode", String(darkMode));
+  }, [darkMode]);
   const { notifications, markNotificationRead } = useHousehold();
   const location = useLocation();
 
@@ -45,7 +53,7 @@ export function RootLayout() {
   const pageTitle = activeNav?.label || "Dashboard";
 
   return (
-    <div className="flex h-full bg-[#f4f5f9]">
+    <div className="flex h-full bg-[#f4f5f9] dark:bg-gray-950">
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
@@ -56,12 +64,12 @@ export function RootLayout() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-100 flex flex-col transition-transform duration-200 shadow-xl lg:shadow-none ${
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white dark:bg-gray-900 border-r border-gray-100 dark:border-gray-800 flex flex-col transition-transform duration-200 shadow-xl lg:shadow-none ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
         {/* Sidebar header */}
-        <div className="relative px-5 py-5 border-b border-gray-100 overflow-hidden">
+        <div className="relative px-5 py-5 border-b border-gray-100 dark:border-gray-800 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 to-violet-600 opacity-[0.06]" />
           <NavLink to="/" className="flex items-center gap-2">
             <LogoText />
@@ -71,7 +79,7 @@ export function RootLayout() {
 
         {/* Nav group label */}
         <div className="px-4 pt-4 pb-1">
-          <p className="text-[10px] text-gray-400 uppercase tracking-widest">Main Menu</p>
+          <p className="text-[10px] text-gray-400 dark:text-gray-600 uppercase tracking-widest">Main Menu</p>
         </div>
 
         <nav className="flex-1 px-3 py-1 space-y-0.5">
@@ -85,7 +93,7 @@ export function RootLayout() {
                 `group flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all text-[13.5px] relative ${
                   isActive
                     ? "bg-indigo-600 text-white shadow-sm shadow-indigo-200"
-                    : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"
+                    : "text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-white"
                 }`
               }
             >
@@ -95,10 +103,10 @@ export function RootLayout() {
                     className={`flex items-center justify-center w-7 h-7 rounded-lg transition-all ${
                       isActive
                         ? "bg-white/20"
-                        : "bg-gray-100 group-hover:bg-gray-200"
+                        : "bg-gray-100 dark:bg-gray-800 group-hover:bg-gray-200 dark:group-hover:bg-gray-700"
                     }`}
                   >
-                    <item.icon className={`w-4 h-4 ${isActive ? "text-white" : "text-gray-500"}`} />
+                    <item.icon className={`w-4 h-4 ${isActive ? "text-white" : "text-gray-500 dark:text-gray-400"}`} />
                   </span>
                   <span>{item.label}</span>
                   {isActive && (
@@ -115,30 +123,50 @@ export function RootLayout() {
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top bar */}
-        <header className="bg-white border-b border-gray-100 px-4 lg:px-8 py-3.5 flex items-center justify-between sticky top-0 z-30">
+        <header className="bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 px-4 lg:px-8 py-3.5 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <button
-              className="lg:hidden p-2 -ml-2 rounded-lg hover:bg-gray-50 transition-colors"
+              className="lg:hidden p-2 -ml-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
               onClick={() => setSidebarOpen(true)}
             >
-              <Menu className="w-5 h-5 text-gray-600" />
+              <Menu className="w-5 h-5 text-gray-600 dark:text-gray-400" />
             </button>
             <div>
-              <h2 className="text-[17px] font-semibold text-gray-900 leading-tight">{pageTitle}</h2>
-              <p className="text-[11px] text-gray-400 hidden sm:block">
+              <h2 className="text-[17px] font-semibold text-gray-900 dark:text-white leading-tight">{pageTitle}</h2>
+              <p className="text-[11px] text-gray-400 dark:text-gray-500 hidden sm:block">
                 {new Date("2026-03-09").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
+            {/* Home button */}
+            <NavLink
+              to="/"
+              className="p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+              title="Home"
+            >
+              <Home className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+            </NavLink>
+
+            {/* Dark mode toggle */}
+            <button
+              onClick={() => setDarkMode(!darkMode)}
+              className="p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+              title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {darkMode
+                ? <Sun className="w-5 h-5 text-gray-400" />
+                : <Moon className="w-5 h-5 text-gray-500" />}
+            </button>
+
             {/* Notification bell */}
             <div className="relative">
               <button
                 onClick={() => setNotifOpen(!notifOpen)}
-                className="relative p-2 rounded-xl hover:bg-gray-50 transition-colors"
+                className="relative p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
               >
-                <Bell className="w-5 h-5 text-gray-500" />
+                <Bell className="w-5 h-5 text-gray-500 dark:text-gray-400" />
                 {unreadCount > 0 && (
                   <span className="absolute top-1 right-1 min-w-[16px] h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center px-0.5 animate-pulse">
                     {unreadCount}
@@ -149,27 +177,27 @@ export function RootLayout() {
               {notifOpen && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setNotifOpen(false)} />
-                  <div className="absolute right-0 top-12 w-[340px] bg-white rounded-2xl shadow-2xl shadow-gray-200/60 border border-gray-100 z-50 overflow-hidden">
-                    <div className="px-4 py-3.5 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+                  <div className="absolute right-0 top-12 w-[340px] bg-white dark:bg-gray-900 rounded-2xl shadow-2xl shadow-gray-200/60 dark:shadow-gray-950/60 border border-gray-100 dark:border-gray-800 z-50 overflow-hidden">
+                    <div className="px-4 py-3.5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between bg-gray-50/50 dark:bg-gray-800/50">
                       <div>
-                        <h3 className="text-[14px] font-semibold text-gray-900">Notifications</h3>
-                        <p className="text-[11px] text-gray-400">{unreadCount} unread</p>
+                        <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white">Notifications</h3>
+                        <p className="text-[11px] text-gray-400 dark:text-gray-500">{unreadCount} unread</p>
                       </div>
                       <button
                         onClick={() => setNotifOpen(false)}
-                        className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
+                        className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                       >
-                        <X className="w-4 h-4 text-gray-400" />
+                        <X className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                       </button>
                     </div>
-                    <div className="max-h-[360px] overflow-y-auto divide-y divide-gray-50">
+                    <div className="max-h-[360px] overflow-y-auto divide-y divide-gray-50 dark:divide-gray-800">
                       {notifications.map((n) => {
                         const cfg = notifTypeConfig[n.type];
                         return (
                           <button
                             key={n.id}
-                            className={`w-full text-left px-4 py-3 hover:bg-gray-50 transition-colors ${
-                              !n.read ? "bg-indigo-50/20" : ""
+                            className={`w-full text-left px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${
+                              !n.read ? "bg-indigo-50/20 dark:bg-indigo-900/10" : ""
                             }`}
                             onClick={() => markNotificationRead(n.id)}
                           >
@@ -178,7 +206,7 @@ export function RootLayout() {
                                 <div className={`w-2 h-2 rounded-full ${cfg.dot}`} />
                               </div>
                               <div className="flex-1 min-w-0">
-                                <p className="text-[12.5px] text-gray-700 leading-snug">{n.message}</p>
+                                <p className="text-[12.5px] text-gray-700 dark:text-gray-300 leading-snug">{n.message}</p>
                                 <div className="flex items-center gap-2 mt-0.5">
                                   <span className={`text-[10px] px-1.5 py-0.5 rounded ${cfg.bg} ${n.type === "error" ? "text-red-600" : n.type === "warning" ? "text-amber-600" : n.type === "success" ? "text-emerald-600" : "text-blue-600"}`}>
                                     {cfg.label}
@@ -199,23 +227,23 @@ export function RootLayout() {
             </div>
 
             {/* Header user */}
-            <div className="flex items-center gap-2.5 pl-2 ml-1 border-l border-gray-100">
+            <div className="flex items-center gap-2.5 pl-2 ml-1 border-l border-gray-100 dark:border-gray-800">
               <div className="relative">
                 <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-[13px] font-semibold">
                   M
                 </div>
-                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-white rounded-full" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-white dark:border-gray-900 rounded-full" />
               </div>
               <div className="hidden sm:block">
-                <p className="text-[13px] font-semibold text-gray-900 leading-tight">Maria</p>
-                <p className="text-[11px] text-gray-400">Family Admin</p>
+                <p className="text-[13px] font-semibold text-gray-900 dark:text-white leading-tight">Maria</p>
+                <p className="text-[11px] text-gray-400 dark:text-gray-500">Family Admin</p>
               </div>
             </div>
           </div>
         </header>
 
         {/* Page content */}
-        <main className="flex-1 overflow-y-auto p-4 lg:p-8">
+        <main className="flex-1 overflow-y-auto p-4 lg:p-8 dark:bg-gray-950">
           <Outlet />
         </main>
       </div>
