@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import { useState, useEffect } from "react";
 import {
   ClipboardList,
   ShoppingCart,
@@ -11,6 +12,8 @@ import {
   Shield,
   Zap,
   Star,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { Logo, LogoText } from "./logo";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
@@ -74,30 +77,48 @@ const stats = [
 ];
 
 export function Homepage() {
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("darkMode") === "true");
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
+    localStorage.setItem("darkMode", String(darkMode));
+  }, [darkMode]);
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white dark:bg-gray-950">
       {/* Navbar */}
-      <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
+      <nav className="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm border-b border-gray-100 dark:border-gray-800">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <LogoText />
           <div className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-[14px] text-gray-600 hover:text-gray-900 transition-colors">Features</a>
-            <a href="#how-it-works" className="text-[14px] text-gray-600 hover:text-gray-900 transition-colors">How It Works</a>
-            <a href="#cta" className="text-[14px] text-gray-600 hover:text-gray-900 transition-colors">Get Started</a>
+            <a href="#features" className="text-[14px] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">Features</a>
+            <a href="#how-it-works" className="text-[14px] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">How It Works</a>
+            <a href="#cta" className="text-[14px] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">Get Started</a>
           </div>
-          <NavLink
-            to="/dashboard"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors text-[14px] font-medium shadow-sm shadow-indigo-200"
-          >
-            Open App
-            <ArrowRight className="w-4 h-4" />
-          </NavLink>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setDarkMode(!darkMode)}
+              className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {darkMode
+                ? <Sun className="w-5 h-5 text-gray-400" />
+                : <Moon className="w-5 h-5 text-gray-500" />}
+            </button>
+            <NavLink
+              to="/dashboard"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors text-[14px] font-medium shadow-sm"
+            >
+              Open App
+              <ArrowRight className="w-4 h-4" />
+            </NavLink>
+          </div>
         </div>
       </nav>
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-violet-50" />
+        <div className="absolute inset-0 bg-gray-50 dark:bg-gray-950" />
         {/* Decorative blobs */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-indigo-100/40 blur-3xl -translate-y-1/3 translate-x-1/3 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-violet-100/40 blur-3xl translate-y-1/3 -translate-x-1/3 pointer-events-none" />
@@ -108,27 +129,27 @@ export function Homepage() {
                 <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
                 Live household management
               </div>
-              <h1 className="text-[44px] lg:text-[56px] leading-[1.08] tracking-tight text-gray-900 mb-6 font-bold">
+              <h1 className="text-[44px] lg:text-[56px] leading-[1.08] tracking-tight text-gray-900 dark:text-white mb-6 font-bold">
                 Keep your home<br />
-                <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+                <span className="text-indigo-600">
                   running smoothly
                 </span>
               </h1>
-              <p className="text-[17px] text-gray-500 leading-relaxed mb-9 max-w-lg">
+              <p className="text-[17px] text-gray-500 dark:text-gray-400 leading-relaxed mb-9 max-w-lg">
                 HomeSync helps your family coordinate chores, manage grocery lists,
                 and stay on top of bills — all in one centralized dashboard everyone can access.
               </p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                 <NavLink
                   to="/dashboard"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-all text-[15px] font-medium shadow-md shadow-indigo-200 hover:shadow-lg hover:shadow-indigo-200"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-all text-[15px] font-medium shadow-md hover:shadow-lg"
                 >
                   Get Started Free
                   <ArrowRight className="w-4 h-4" />
                 </NavLink>
                 <a
                   href="#features"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-white border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 transition-colors text-[15px] font-medium"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-[15px] font-medium"
                 >
                   See Features
                 </a>
@@ -139,13 +160,13 @@ export function Homepage() {
                 <div className="flex items-center gap-0.5">
                   {[0,1,2,3,4].map((i) => <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />)}
                 </div>
-                <p className="text-[13px] text-gray-500">Loved by organized families everywhere</p>
+                <p className="text-[13px] text-gray-500 dark:text-gray-400">Loved by organized families everywhere</p>
               </div>
             </div>
 
             {/* Hero image */}
             <div className="relative">
-              <div className="rounded-2xl overflow-hidden shadow-2xl shadow-indigo-200/40 border border-gray-100/80 ring-1 ring-inset ring-white/50">
+              <div className="rounded-2xl overflow-hidden shadow-2xl border border-gray-100/80 dark:border-gray-800 ring-1 ring-inset ring-white/50">
                 <ImageWithFallback
                   src="https://images.unsplash.com/photo-1758523671087-b256bbbca475?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYXBweSUyMGZhbWlseSUyMG9yZ2FuaXppbmclMjBob21lJTIwdG9nZXRoZXJ8ZW58MXx8fHwxNzczMDQxOTU3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
                   alt="Family organizing home"
@@ -153,22 +174,22 @@ export function Homepage() {
                 />
               </div>
               {/* Floating notification card */}
-              <div className="absolute -bottom-5 -left-5 bg-white rounded-2xl shadow-xl border border-gray-100 p-3.5 hidden lg:flex items-center gap-3">
+              <div className="absolute -bottom-5 -left-5 bg-white dark:bg-gray-900 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-800 p-3.5 hidden lg:flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center flex-shrink-0">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                 </div>
                 <div>
-                  <p className="text-[12px] font-semibold text-gray-900">Chore Completed ✓</p>
+                  <p className="text-[12px] font-semibold text-gray-900 dark:text-white">Chore Completed ✓</p>
                   <p className="text-[11px] text-gray-400">Sofia — Vacuum Living Room</p>
                 </div>
               </div>
               {/* Top-right alert card */}
-              <div className="absolute -top-4 -right-4 bg-white rounded-2xl shadow-xl border border-gray-100 p-3 hidden lg:flex items-center gap-2.5">
+              <div className="absolute -top-4 -right-4 bg-white dark:bg-gray-900 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-800 p-3 hidden lg:flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-amber-50 flex items-center justify-center flex-shrink-0">
                   <Bell className="w-4 h-4 text-amber-600" />
                 </div>
                 <div>
-                  <p className="text-[12px] font-semibold text-gray-900">Bill Due Soon</p>
+                  <p className="text-[12px] font-semibold text-gray-900 dark:text-white">Bill Due Soon</p>
                   <p className="text-[11px] text-gray-400">Internet — 3 days left</p>
                 </div>
               </div>
@@ -178,7 +199,7 @@ export function Homepage() {
       </section>
 
       {/* Stats bar */}
-      <section className="border-y border-gray-100 bg-white">
+      <section className="border-y border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900">
         <div className="max-w-6xl mx-auto px-6 py-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat) => (
@@ -186,8 +207,8 @@ export function Homepage() {
                 <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center mx-auto mb-2">
                   <stat.icon className="w-5 h-5 text-indigo-600" />
                 </div>
-                <p className="text-[28px] font-bold text-gray-900 leading-none">{stat.value}</p>
-                <p className="text-[12px] text-gray-400 mt-1">{stat.label}</p>
+                <p className="text-[28px] font-bold text-gray-900 dark:text-white leading-none">{stat.value}</p>
+                <p className="text-[12px] text-gray-400 dark:text-gray-500 mt-1">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -195,14 +216,14 @@ export function Homepage() {
       </section>
 
       {/* Features */}
-      <section id="features" className="py-20 lg:py-28">
+      <section id="features" className="py-20 lg:py-28 dark:bg-gray-950">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
             <span className="inline-block text-[11px] text-indigo-600 uppercase tracking-widest font-semibold bg-indigo-50 px-3 py-1 rounded-full mb-3 border border-indigo-100">Features</span>
-            <h2 className="text-[32px] lg:text-[40px] tracking-tight font-bold text-gray-900 mb-4">
+            <h2 className="text-[32px] lg:text-[40px] tracking-tight font-bold text-gray-900 dark:text-white mb-4">
               Everything your household needs
             </h2>
-            <p className="text-[16px] text-gray-500 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[16px] text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
               From chore scheduling to bill tracking, HomeSync covers all aspects of home management in one place.
             </p>
           </div>
@@ -211,13 +232,13 @@ export function Homepage() {
             {features.map((feature) => (
               <div
                 key={feature.title}
-                className={`group bg-white rounded-2xl border border-gray-100 p-6 hover:border-${feature.border} hover:shadow-md transition-all cursor-default`}
+                className={`group bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 hover:border-${feature.border} hover:shadow-md transition-all cursor-default`}
               >
                 <div className={`w-12 h-12 rounded-xl ${feature.color} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}>
                   <feature.icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-[16px] font-semibold text-gray-900 mb-2">{feature.title}</h3>
-                <p className="text-[14px] text-gray-500 leading-relaxed">{feature.desc}</p>
+                <h3 className="text-[16px] font-semibold text-gray-900 dark:text-white mb-2">{feature.title}</h3>
+                <p className="text-[14px] text-gray-500 dark:text-gray-400 leading-relaxed">{feature.desc}</p>
               </div>
             ))}
           </div>
@@ -225,14 +246,14 @@ export function Homepage() {
       </section>
 
       {/* How it works */}
-      <section id="how-it-works" className="py-20 lg:py-28 bg-gradient-to-b from-[#f4f5f9] to-white">
+      <section id="how-it-works" className="py-20 lg:py-28 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-14">
             <span className="inline-block text-[11px] text-indigo-600 uppercase tracking-widest font-semibold bg-indigo-50 px-3 py-1 rounded-full mb-3 border border-indigo-100">How It Works</span>
-            <h2 className="text-[32px] lg:text-[40px] tracking-tight font-bold text-gray-900 mb-4">
+            <h2 className="text-[32px] lg:text-[40px] tracking-tight font-bold text-gray-900 dark:text-white mb-4">
               Get started in minutes
             </h2>
-            <p className="text-[16px] text-gray-500 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[16px] text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
               Setting up HomeSync is simple. Follow these three steps and your household will be organized in no time.
             </p>
           </div>
@@ -243,13 +264,13 @@ export function Homepage() {
                 {i < steps.length - 1 && (
                   <div className="hidden md:block absolute top-10 left-[calc(50%+52px)] w-[calc(100%-80px)] h-px border-t-2 border-dashed border-indigo-200 z-0" />
                 )}
-                <div className="relative z-10 bg-white rounded-2xl border border-gray-100 p-7 text-center shadow-sm hover:shadow-md transition-shadow">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-indigo-200">
+                <div className="relative z-10 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-7 text-center shadow-sm hover:shadow-md transition-shadow">
+                  <div className="w-16 h-16 rounded-2xl bg-indigo-600 flex items-center justify-center mx-auto mb-5 shadow-lg">
                     <step.icon className="w-7 h-7 text-white" />
                   </div>
                   <span className="text-[11px] text-indigo-400 font-mono font-bold tracking-widest uppercase">{step.num}</span>
-                  <h3 className="text-[16px] font-semibold text-gray-900 mt-1 mb-2">{step.title}</h3>
-                  <p className="text-[14px] text-gray-500 leading-relaxed">{step.desc}</p>
+                  <h3 className="text-[16px] font-semibold text-gray-900 dark:text-white mt-1 mb-2">{step.title}</h3>
+                  <p className="text-[14px] text-gray-500 dark:text-gray-400 leading-relaxed">{step.desc}</p>
                 </div>
               </div>
             ))}
@@ -258,22 +279,22 @@ export function Homepage() {
       </section>
 
       {/* Trust section */}
-      <section className="py-20 lg:py-24">
+      <section className="py-20 lg:py-24 dark:bg-gray-950">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
-            <div className="relative rounded-2xl overflow-hidden border border-gray-100 shadow-lg shadow-gray-100/60">
+            <div className="relative rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-800 shadow-lg">
               <ImageWithFallback
                 src="https://images.unsplash.com/photo-1766431066919-9c11fbb6d3da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjbGVhbiUyMG1pbmltYWwlMjBob3VzZWhvbGQlMjB3b3Jrc3BhY2V8ZW58MXx8fHwxNzczMDQxOTU3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
                 alt="Clean household workspace"
                 className="w-full h-[340px] object-cover"
               />
-              <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm rounded-xl p-3.5 border border-white/50 shadow-sm">
+              <div className="absolute bottom-4 left-4 right-4 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-xl p-3.5 border border-white/50 dark:border-gray-700 shadow-sm">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center flex-shrink-0">
                     <BarChart3 className="w-4 h-4 text-white" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-[12px] font-semibold text-gray-900">Weekly summary</p>
+                    <p className="text-[12px] font-semibold text-gray-900 dark:text-white">Weekly summary</p>
                     <p className="text-[11px] text-gray-400">75% of chores done · 2 bills upcoming</p>
                   </div>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-medium">Live</span>
@@ -282,7 +303,7 @@ export function Homepage() {
             </div>
             <div>
               <span className="inline-block text-[11px] text-indigo-600 uppercase tracking-widest font-semibold bg-indigo-50 px-3 py-1 rounded-full mb-4 border border-indigo-100">Why HomeSync</span>
-              <h2 className="text-[32px] tracking-tight font-bold text-gray-900 mb-6">
+              <h2 className="text-[32px] tracking-tight font-bold text-gray-900 dark:text-white mb-6">
                 Built for real families
               </h2>
               <div className="space-y-5">
@@ -306,13 +327,13 @@ export function Homepage() {
                     color: "bg-rose-50 text-rose-600",
                   },
                 ].map((item) => (
-                  <div key={item.title} className="flex items-start gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                  <div key={item.title} className="flex items-start gap-4 p-4 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
                     <div className={`w-11 h-11 rounded-xl ${item.color} flex items-center justify-center flex-shrink-0`}>
                       <item.icon className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-[15px] font-semibold text-gray-900 mb-1">{item.title}</h4>
-                      <p className="text-[14px] text-gray-500 leading-relaxed">{item.desc}</p>
+                      <h4 className="text-[15px] font-semibold text-gray-900 dark:text-white mb-1">{item.title}</h4>
+                      <p className="text-[14px] text-gray-500 dark:text-gray-400 leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -325,7 +346,7 @@ export function Homepage() {
       {/* CTA */}
       <section id="cta" className="py-20 lg:py-24">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-3xl p-12 text-center relative overflow-hidden shadow-xl shadow-indigo-200">
+          <div className="bg-indigo-600 rounded-3xl p-12 text-center relative overflow-hidden shadow-xl">
             <div className="absolute inset-0 opacity-10 pointer-events-none">
               <div className="absolute top-0 left-0 w-64 h-64 rounded-full bg-white blur-3xl" />
               <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full bg-white blur-3xl" />
@@ -351,16 +372,16 @@ export function Homepage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-gray-100 bg-white py-10">
+      <footer className="border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 py-10">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <LogoText />
             <div className="flex flex-wrap items-center gap-6">
-              <a href="#features" className="text-[13px] text-gray-500 hover:text-gray-800 transition-colors">Features</a>
-              <a href="#how-it-works" className="text-[13px] text-gray-500 hover:text-gray-800 transition-colors">How It Works</a>
-              <NavLink to="/dashboard" className="text-[13px] text-gray-500 hover:text-gray-800 transition-colors">Dashboard</NavLink>
+              <a href="#features" className="text-[13px] text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white transition-colors">Features</a>
+              <a href="#how-it-works" className="text-[13px] text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white transition-colors">How It Works</a>
+              <NavLink to="/dashboard" className="text-[13px] text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white transition-colors">Dashboard</NavLink>
             </div>
-            <p className="text-[12px] text-gray-400">
+            <p className="text-[12px] text-gray-400 dark:text-gray-500">
               © {new Date().getFullYear()} HomeSync — Household Management & Alert System
             </p>
           </div>
