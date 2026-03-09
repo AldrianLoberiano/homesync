@@ -27,14 +27,14 @@ export function MembersPage() {
   return (
     <div className="space-y-6">
       {/* Leaderboard header */}
-      <div className="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-5 shadow-lg shadow-indigo-200/40">
+      <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
-            <Trophy className="w-4 h-4 text-white" />
+          <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center">
+            <Trophy className="w-4 h-4 text-indigo-600" />
           </div>
           <div>
-            <h3 className="text-[14px] font-semibold text-white">Household Leaderboard</h3>
-            <p className="text-[11px] text-indigo-200">Ranked by chore completion rate</p>
+            <h3 className="text-[14px] font-semibold text-gray-900">Household Leaderboard</h3>
+            <p className="text-[11px] text-gray-400">Ranked by chore completion rate</p>
           </div>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -44,15 +44,15 @@ export function MembersPage() {
             const rate = memberChores.length ? Math.round((completedCount / memberChores.length) * 100) : 0;
             const g = memberGradients[members.findIndex((m) => m.id === member.id) % memberGradients.length];
             return (
-              <div key={member.id} className="bg-white/10 rounded-xl p-3 text-center backdrop-blur-sm">
-                <div className="text-[11px] text-indigo-200 mb-1">
+              <div key={member.id} className="bg-gray-50 rounded-xl p-3 text-center border border-gray-100">
+                <div className="text-[11px] text-gray-400 mb-1">
                   {rank === 0 ? "🥇" : rank === 1 ? "🥈" : rank === 2 ? "🥉" : `#${rank + 1}`}
                 </div>
                 <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${g.from} ${g.to} flex items-center justify-center text-white text-[14px] font-bold mx-auto mb-1`}>
                   {member.avatar}
                 </div>
-                <p className="text-[12px] font-semibold text-white">{member.name}</p>
-                <p className="text-[10px] text-indigo-200">{rate}% done</p>
+                <p className="text-[12px] font-semibold text-gray-900">{member.name}</p>
+                <p className="text-[10px] text-gray-400">{rate}% done</p>
               </div>
             );
           })}
