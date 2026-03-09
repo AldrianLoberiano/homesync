@@ -47,35 +47,35 @@ export function ChoresPage() {
     <div className="space-y-6">
       {/* Stats strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm flex items-center gap-4">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm flex items-center gap-4">
           <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center">
             <TrendingUp className="w-5 h-5 text-indigo-600" />
           </div>
           <div className="flex-1">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">Completion</p>
-            <p className="text-[20px] font-bold text-gray-900">{completionRate}%</p>
-            <div className="mt-1.5 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+            <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">Completion</p>
+            <p className="text-[20px] font-bold text-gray-900 dark:text-white">{completionRate}%</p>
+            <div className="mt-1.5 h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
               <div className="h-full bg-indigo-500 rounded-full transition-all" style={{ width: `${completionRate}%` }} />
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm flex items-center gap-4">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm flex items-center gap-4">
           <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center">
             <CalendarClock className="w-5 h-5 text-amber-600" />
           </div>
           <div>
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">Pending</p>
-            <p className="text-[20px] font-bold text-gray-900">{chores.filter((c) => !c.completed).length}</p>
+            <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">Pending</p>
+            <p className="text-[20px] font-bold text-gray-900 dark:text-white">{chores.filter((c) => !c.completed).length}</p>
             <p className="text-[11px] text-amber-600">tasks left</p>
           </div>
         </div>
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm flex items-center gap-4">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm flex items-center gap-4">
           <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center">
             <Repeat className="w-5 h-5 text-emerald-600" />
           </div>
           <div>
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">Completed</p>
-            <p className="text-[20px] font-bold text-gray-900">{completedCount}</p>
+            <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">Completed</p>
+            <p className="text-[20px] font-bold text-gray-900 dark:text-white">{completedCount}</p>
             <p className="text-[11px] text-emerald-600">of {chores.length} tasks</p>
           </div>
         </div>
@@ -99,17 +99,17 @@ export function ChoresPage() {
 
       {/* Add form */}
       {showAdd && (
-        <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm space-y-4">
-          <h3 className="text-[15px] font-semibold text-gray-900">New Chore</h3>
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm space-y-4">
+          <h3 className="text-[15px] font-semibold text-gray-900 dark:text-white">New Chore</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <input
-              className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
               placeholder="Chore title..."
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
             />
             <select
-              className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
               value={newAssignee}
               onChange={(e) => setNewAssignee(e.target.value)}
             >
@@ -118,7 +118,7 @@ export function ChoresPage() {
               ))}
             </select>
             <select
-              className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
               value={newSchedule}
               onChange={(e) => setNewSchedule(e.target.value as any)}
             >
@@ -127,7 +127,7 @@ export function ChoresPage() {
               <option value="monthly">Monthly</option>
             </select>
             <input
-              className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-400"
               placeholder="Category..."
               value={newCategory}
               onChange={(e) => setNewCategory(e.target.value)}
@@ -135,7 +135,7 @@ export function ChoresPage() {
           </div>
           <div className="flex gap-2">
             <button onClick={handleAdd} className="px-5 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors text-[13px] font-medium">Add</button>
-            <button onClick={() => setShowAdd(false)} className="px-5 py-2 bg-gray-100 text-gray-600 rounded-xl hover:bg-gray-200 transition-colors text-[13px]">Cancel</button>
+            <button onClick={() => setShowAdd(false)} className="px-5 py-2 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-[13px]">Cancel</button>
           </div>
         </div>
       )}
@@ -144,7 +144,7 @@ export function ChoresPage() {
       <div className="flex flex-wrap items-center gap-3">
         <Filter className="w-4 h-4 text-gray-400" />
         <select
-          className="px-3 py-1.5 rounded-xl border border-gray-200 bg-white text-[13px] focus:outline-none"
+          className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-200 text-[13px] focus:outline-none"
           value={filterSchedule}
           onChange={(e) => setFilterSchedule(e.target.value)}
         >
@@ -154,7 +154,7 @@ export function ChoresPage() {
           <option value="monthly">Monthly</option>
         </select>
         <select
-          className="px-3 py-1.5 rounded-xl border border-gray-200 bg-white text-[13px] focus:outline-none"
+          className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-200 text-[13px] focus:outline-none"
           value={filterMember}
           onChange={(e) => setFilterMember(e.target.value)}
         >
@@ -166,8 +166,8 @@ export function ChoresPage() {
       </div>
 
       {/* Chores list */}
-      <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
-        <div className="hidden sm:grid grid-cols-[44px_1fr_140px_110px_110px_52px] gap-4 px-5 py-3 bg-gray-50/80 border-b border-gray-100 text-[11px] text-gray-400 uppercase tracking-wide">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden shadow-sm">
+        <div className="hidden sm:grid grid-cols-[44px_1fr_140px_110px_110px_52px] gap-4 px-5 py-3 bg-gray-50/80 dark:bg-gray-800/50 border-b border-gray-100 dark:border-gray-700 text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">
           <span></span>
           <span>Task</span>
           <span>Member</span>
@@ -189,7 +189,7 @@ export function ChoresPage() {
             return (
               <div
                 key={chore.id}
-                className={`grid grid-cols-1 sm:grid-cols-[44px_1fr_140px_110px_110px_52px] gap-2 sm:gap-4 items-center px-5 py-3.5 border-b border-gray-50 last:border-0 hover:bg-gray-50/50 transition-colors ${chore.completed ? "opacity-60" : ""}`}
+                className={`grid grid-cols-1 sm:grid-cols-[44px_1fr_140px_110px_110px_52px] gap-2 sm:gap-4 items-center px-5 py-3.5 border-b border-gray-50 dark:border-gray-800 last:border-0 hover:bg-gray-50/50 dark:hover:bg-gray-800/50 transition-colors ${chore.completed ? "opacity-60" : ""}`}
               >
                 <button
                   onClick={() => toggleChore(chore.id)}
@@ -202,7 +202,7 @@ export function ChoresPage() {
                   {chore.completed && <Check className="w-4 h-4 text-white" />}
                 </button>
                 <span className={`text-[13.5px] font-medium ${
-                  chore.completed ? "line-through text-gray-400" : "text-gray-900"
+                  chore.completed ? "line-through text-gray-400" : "text-gray-900 dark:text-white"
                 }`}>
                   {chore.title}
                 </span>
@@ -210,12 +210,12 @@ export function ChoresPage() {
                   <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-indigo-100 to-violet-100 flex items-center justify-center text-[12px] font-semibold text-indigo-700">
                     {member?.avatar}
                   </div>
-                  <span className="text-[13px] text-gray-700">{member?.name}</span>
+                  <span className="text-[13px] text-gray-700 dark:text-gray-300">{member?.name}</span>
                 </div>
                 <span className={`text-[11px] px-2.5 py-1 rounded-full font-medium w-fit ${ss?.bg} ${ss?.text}`}>
                   {ss?.label || chore.schedule}
                 </span>
-                <span className="text-[12px] text-gray-400 bg-gray-50 px-2.5 py-1 rounded-full w-fit">{chore.category}</span>
+                <span className="text-[12px] text-gray-400 dark:text-gray-500 bg-gray-50 dark:bg-gray-800 px-2.5 py-1 rounded-full w-fit">{chore.category}</span>
                 <button
                   onClick={() => deleteChore(chore.id)}
                   className="w-9 h-9 rounded-xl hover:bg-red-50 text-gray-300 hover:text-red-500 flex items-center justify-center transition-colors justify-self-end"
