@@ -67,14 +67,14 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Welcome banner */}
-      <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Sparkles className="w-4 h-4 text-gray-400" />
             <span className="text-[12px] text-gray-400 uppercase tracking-wide">March 9, 2026</span>
           </div>
-          <h2 className="text-[22px] font-semibold text-gray-900">{greeting}, Maria! 👋</h2>
-          <p className="text-gray-500 text-[13px] mt-1">
+          <h2 className="text-[22px] font-semibold text-gray-900 dark:text-white">{greeting}, Maria! 👋</h2>
+          <p className="text-gray-500 dark:text-gray-400 text-[13px] mt-1">
             {pendingChores > 0
               ? `You have ${pendingChores} pending chore${pendingChores > 1 ? "s" : ""} and ${unpaidBills.length} unpaid bill${unpaidBills.length !== 1 ? "s" : ""} today.`
               : "All caught up! Great work keeping the household running."}
@@ -93,7 +93,7 @@ export function Dashboard() {
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-[13px] font-bold text-gray-900">{completionRate}%</span>
+              <span className="text-[13px] font-bold text-gray-900 dark:text-white">{completionRate}%</span>
             </div>
           </div>
           <div>
@@ -158,10 +158,10 @@ export function Dashboard() {
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Chores by member chart */}
-        <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 className="text-[15px] font-semibold text-gray-900">Chores by Member</h3>
+              <h3 className="text-[15px] font-semibold text-gray-900 dark:text-white">Chores by Member</h3>
               <p className="text-[12px] text-gray-400 mt-0.5">Completed vs pending tasks</p>
             </div>
             <div className="flex items-center gap-3 text-[11px] text-gray-500">
@@ -185,9 +185,9 @@ export function Dashboard() {
         </div>
 
         {/* Bills breakdown */}
-        <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm">
           <div className="mb-5">
-            <h3 className="text-[15px] font-semibold text-gray-900">Bills Breakdown</h3>
+            <h3 className="text-[15px] font-semibold text-gray-900 dark:text-white">Bills Breakdown</h3>
             <p className="text-[12px] text-gray-400 mt-0.5">Spending by category</p>
           </div>
           <div className="flex items-center gap-4">
@@ -224,8 +224,8 @@ export function Dashboard() {
                     className="w-2.5 h-2.5 rounded-sm flex-shrink-0"
                     style={{ backgroundColor: COLORS[i % COLORS.length] }}
                   />
-                  <span className="text-[12px] text-gray-600 flex-1 truncate">{item.name}</span>
-                  <span className="text-[12px] font-medium text-gray-900">${item.value.toFixed(0)}</span>
+                <span className="text-[12px] text-gray-600 dark:text-gray-400 flex-1 truncate">{item.name}</span>
+                  <span className="text-[12px] font-medium text-gray-900 dark:text-white">${item.value.toFixed(0)}</span>
                 </div>
               ))}
             </div>
@@ -236,11 +236,11 @@ export function Dashboard() {
       {/* Bottom section */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Upcoming bills */}
-        <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 className="text-[15px] font-semibold text-gray-900">Upcoming Bills</h3>
-              <p className="text-[12px] text-gray-400 mt-0.5">Next due payments</p>
+              <h3 className="text-[15px] font-semibold text-gray-900 dark:text-white">Upcoming Bills</h3>
+              <p className="text-[12px] text-gray-400 dark:text-gray-500 mt-0.5">Next due payments</p>
             </div>
             <NavLink to="/dashboard/bills" className="inline-flex items-center gap-1 text-[12px] text-indigo-600 hover:underline">
               View all <ArrowRight className="w-3 h-3" />
@@ -258,10 +258,10 @@ export function Dashboard() {
                   key={bill.id}
                   className={`flex items-center justify-between p-3 rounded-xl border transition-colors ${
                     urgency === "urgent"
-                      ? "bg-red-50 border-red-100"
+                      ? "bg-red-50 dark:bg-red-900/20 border-red-100 dark:border-red-900/30"
                       : urgency === "soon"
-                      ? "bg-amber-50 border-amber-100"
-                      : "bg-gray-50 border-gray-100"
+                      ? "bg-amber-50 dark:bg-amber-900/20 border-amber-100 dark:border-amber-900/30"
+                      : "bg-gray-50 dark:bg-gray-800 border-gray-100 dark:border-gray-700"
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -271,12 +271,12 @@ export function Dashboard() {
                       <Receipt className={`w-4 h-4 ${urgency === "urgent" ? "text-red-500" : urgency === "soon" ? "text-amber-600" : "text-gray-500"}`} />
                     </div>
                     <div>
-                      <p className="text-[13px] font-medium text-gray-900">{bill.name}</p>
+                      <p className="text-[13px] font-medium text-gray-900 dark:text-white">{bill.name}</p>
                       <p className="text-[11px] text-gray-400">Due {bill.dueDate}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-[13px] font-semibold text-gray-900">${bill.amount.toFixed(0)}</p>
+                    <p className="text-[13px] font-semibold text-gray-900 dark:text-white">${bill.amount.toFixed(0)}</p>
                     <p className={`text-[10px] font-medium ${urgency === "urgent" ? "text-red-500" : urgency === "soon" ? "text-amber-600" : "text-gray-400"}`}>
                       {daysUntil <= 0 ? "Overdue" : `${daysUntil}d left`}
                     </p>
@@ -288,11 +288,11 @@ export function Dashboard() {
         </div>
 
         {/* Pending Chores */}
-        <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 className="text-[15px] font-semibold text-gray-900">Pending Chores</h3>
-              <p className="text-[12px] text-gray-400 mt-0.5">{pendingChores} tasks remaining</p>
+              <h3 className="text-[15px] font-semibold text-gray-900 dark:text-white">Pending Chores</h3>
+              <p className="text-[12px] text-gray-400 dark:text-gray-500 mt-0.5">{pendingChores} tasks remaining</p>
             </div>
             <NavLink to="/dashboard/chores" className="inline-flex items-center gap-1 text-[12px] text-indigo-600 hover:underline">
               View all <ArrowRight className="w-3 h-3" />
@@ -312,13 +312,13 @@ export function Dashboard() {
                 return (
                   <div
                     key={chore.id}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors"
+                    className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                   >
                     <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-100 to-violet-100 flex items-center justify-center text-[13px] font-medium text-indigo-700 flex-shrink-0">
                       {member?.avatar}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[13px] font-medium text-gray-900 truncate">{chore.title}</p>
+                      <p className="text-[13px] font-medium text-gray-900 dark:text-white truncate">{chore.title}</p>
                       <p className="text-[11px] text-gray-400">{member?.name}</p>
                     </div>
                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${scheduleColors[chore.schedule] || "bg-gray-100 text-gray-600"}`}>
@@ -331,9 +331,9 @@ export function Dashboard() {
         </div>
 
         {/* Alerts */}
-        <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm">
           <div className="mb-5">
-            <h3 className="text-[15px] font-semibold text-gray-900">Recent Alerts</h3>
+            <h3 className="text-[15px] font-semibold text-gray-900 dark:text-white">Recent Alerts</h3>
             <p className="text-[12px] text-gray-400 mt-0.5">{recentNotifs.length} unread</p>
           </div>
           <div className="space-y-2.5">
@@ -367,7 +367,7 @@ export function Dashboard() {
                         <AlertTriangle className={`w-4 h-4 ${typeStyle.icon}`} />
                       )}
                     </div>
-                    <p className="text-[12px] text-gray-700 leading-snug">{n.message}</p>
+                    <p className="text-[12px] text-gray-700 dark:text-gray-300 leading-snug">{n.message}</p>
                   </div>
                 );
               })
@@ -402,16 +402,16 @@ function SummaryCard({
   progressColor: string;
 }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm hover:shadow-md transition-shadow">
+    <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm hover:shadow-md transition-shadow">
       <div className="flex items-center justify-between mb-4">
         <div className={`w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center`}>
           <Icon className={`w-5 h-5 ${iconColor}`} />
         </div>
         <span className={`text-[12px] font-medium ${subColor}`}>{sub}</span>
       </div>
-      <p className="text-[26px] font-bold text-gray-900 leading-none mb-1">{value}</p>
-      <p className="text-[11px] text-gray-400 uppercase tracking-wide mb-3">{label}</p>
-      <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+      <p className="text-[26px] font-bold text-gray-900 dark:text-white leading-none mb-1">{value}</p>
+      <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-3">{label}</p>
+      <div className="w-full h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
         <div
           className={`h-full ${progressColor} rounded-full transition-all duration-500`}
           style={{ width: `${Math.min(progress, 100)}%` }}
