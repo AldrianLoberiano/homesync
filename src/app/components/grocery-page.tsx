@@ -37,34 +37,34 @@ export function GroceryPage() {
     <div className="space-y-6">
       {/* Summary bar */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm flex items-center gap-4">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm flex items-center gap-4">
           <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center">
             <ShoppingCart className="w-5 h-5 text-emerald-600" />
           </div>
           <div className="flex-1">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">To Buy</p>
-            <p className="text-[22px] font-bold text-gray-900">{toBuy}</p>
+            <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">To Buy</p>
+            <p className="text-[22px] font-bold text-gray-900 dark:text-white">{toBuy}</p>
             <p className="text-[11px] text-emerald-600">items remaining</p>
           </div>
         </div>
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm flex items-center gap-4">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm flex items-center gap-4">
           <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
             <Check className="w-5 h-5 text-blue-600" />
           </div>
           <div className="flex-1">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">Purchased</p>
-            <p className="text-[22px] font-bold text-gray-900">{purchased}</p>
+            <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">Purchased</p>
+            <p className="text-[22px] font-bold text-gray-900 dark:text-white">{purchased}</p>
             <p className="text-[11px] text-blue-600">{purchasedPct}% done</p>
           </div>
         </div>
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm flex items-center gap-4">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm flex items-center gap-4">
           <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center">
             <Package className="w-5 h-5 text-indigo-600" />
           </div>
           <div className="flex-1">
-            <p className="text-[11px] text-gray-400 uppercase tracking-wide">Total Items</p>
-            <p className="text-[22px] font-bold text-gray-900">{groceryItems.length}</p>
-            <div className="mt-1.5 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+            <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">Total Items</p>
+            <p className="text-[22px] font-bold text-gray-900 dark:text-white">{groceryItems.length}</p>
+            <div className="mt-1.5 h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
               <div className="h-full bg-indigo-500 rounded-full" style={{ width: `${purchasedPct}%` }} />
             </div>
           </div>
@@ -79,7 +79,7 @@ export function GroceryPage() {
             className={`px-3 py-1.5 rounded-xl text-[13px] font-medium transition-all ${
               filterCategory === "all"
                 ? "bg-emerald-600 text-white shadow-sm shadow-emerald-200"
-                : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-50"
+                : "bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
             }`}
           >
             All ({groceryItems.length})
@@ -91,7 +91,7 @@ export function GroceryPage() {
               className={`px-3 py-1.5 rounded-xl text-[13px] font-medium transition-all ${
                 filterCategory === cat
                   ? "bg-emerald-600 text-white shadow-sm shadow-emerald-200"
-                  : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-50"
+                  : "bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
               }`}
             >
               {categoryEmoji[cat] || "📦"} {cat}
@@ -109,22 +109,22 @@ export function GroceryPage() {
 
       {/* Add form */}
       {showAdd && (
-        <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm space-y-4">
-          <h3 className="text-[15px] font-semibold text-gray-900">Add Grocery Item</h3>
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm space-y-4">
+          <h3 className="text-[15px] font-semibold text-gray-900 dark:text-white">Add Grocery Item</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <input className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="Item name..." value={newName} onChange={(e) => setNewName(e.target.value)} />
+            <input className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[13px] focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="Item name..." value={newName} onChange={(e) => setNewName(e.target.value)} />
             <div className="flex gap-2">
-              <input className="w-20 px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="Qty" type="number" min="1" value={newQty} onChange={(e) => setNewQty(e.target.value)} />
-              <select className="flex-1 px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-emerald-400" value={newUnit} onChange={(e) => setNewUnit(e.target.value)}>
+              <input className="w-20 px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[13px] focus:outline-none focus:ring-2 focus:ring-emerald-400" placeholder="Qty" type="number" min="1" value={newQty} onChange={(e) => setNewQty(e.target.value)} />
+              <select className="flex-1 px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[13px] focus:outline-none focus:ring-2 focus:ring-emerald-400" value={newUnit} onChange={(e) => setNewUnit(e.target.value)}>
                 <option>pcs</option><option>kg</option><option>liters</option><option>packs</option><option>loaf</option><option>dozen</option>
               </select>
             </div>
-            <select className="px-3 py-2.5 rounded-xl border border-gray-200 text-[13px] focus:outline-none focus:ring-2 focus:ring-emerald-400" value={newCategory} onChange={(e) => setNewCategory(e.target.value)}>
+            <select className="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-[13px] focus:outline-none focus:ring-2 focus:ring-emerald-400" value={newCategory} onChange={(e) => setNewCategory(e.target.value)}>
               <option>General</option><option>Dairy</option><option>Meat</option><option>Vegetables</option><option>Grains</option><option>Bakery</option><option>Beverages</option><option>Snacks</option>
             </select>
             <div className="flex gap-2">
               <button onClick={handleAdd} className="flex-1 px-4 py-2 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-colors text-[13px] font-medium">Add</button>
-              <button onClick={() => setShowAdd(false)} className="px-4 py-2 bg-gray-100 text-gray-600 rounded-xl hover:bg-gray-200 transition-colors text-[13px]">Cancel</button>
+              <button onClick={() => setShowAdd(false)} className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-[13px]">Cancel</button>
             </div>
           </div>
         </div>
@@ -138,22 +138,22 @@ export function GroceryPage() {
           return (
             <div
               key={item.id}
-              className={`bg-white rounded-2xl border border-gray-100 p-4 shadow-sm transition-all hover:shadow-md ${
+              className={`bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-4 shadow-sm transition-all hover:shadow-md ${
                 item.purchased ? "opacity-60" : ""
               }`}
             >
               <div className="flex items-start justify-between mb-3">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-gray-50 flex items-center justify-center text-xl flex-shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-xl flex-shrink-0">
                     {emoji}
                   </div>
                   <div>
                     <h4 className={`text-[14px] font-semibold leading-tight ${
-                      item.purchased ? "line-through text-gray-400" : "text-gray-900"
+                      item.purchased ? "line-through text-gray-400" : "text-gray-900 dark:text-white"
                     }`}>
                       {item.name}
                     </h4>
-                    <p className="text-[12px] text-gray-400">
+                    <p className="text-[12px] text-gray-400 dark:text-gray-500">
                       {item.quantity} {item.unit}
                     </p>
                   </div>
@@ -162,8 +162,8 @@ export function GroceryPage() {
                   {item.category}
                 </span>
               </div>
-              <div className="flex items-center justify-between pt-3 border-t border-gray-50">
-                <p className="text-[11px] text-gray-400">
+              <div className="flex items-center justify-between pt-3 border-t border-gray-50 dark:border-gray-800">
+                <p className="text-[11px] text-gray-400 dark:text-gray-500">
                   by {addedByMember?.name}
                 </p>
                 <div className="flex items-center gap-1">
