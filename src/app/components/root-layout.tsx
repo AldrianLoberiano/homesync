@@ -9,7 +9,6 @@ import {
   Menu,
   X,
   ArrowLeft,
-  Home,
 } from "lucide-react";
 import { useState } from "react";
 import { useHousehold } from "./household-context";
@@ -111,34 +110,6 @@ export function RootLayout() {
           ))}
         </nav>
 
-        {/* Bottom section */}
-        <div className="px-3 pb-2 border-t border-gray-100 pt-3 mt-2 space-y-0.5">
-          <NavLink
-            to="/"
-            className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] text-gray-500 hover:bg-gray-50 hover:text-gray-900 transition-colors"
-          >
-            <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-gray-100">
-              <Home className="w-4 h-4 text-gray-500" />
-            </span>
-            Back to Home
-          </NavLink>
-        </div>
-
-        {/* User profile */}
-        <div className="px-4 py-4 border-t border-gray-100">
-          <div className="flex items-center gap-3 p-2.5 rounded-xl bg-gray-50">
-            <div className="relative">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white text-[13px] font-semibold">
-                M
-              </div>
-              <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-white rounded-full" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-[13px] text-gray-900 font-medium">Maria</p>
-              <p className="text-[11px] text-gray-400 truncate">Family Admin</p>
-            </div>
-          </div>
-        </div>
       </aside>
 
       {/* Main content */}
@@ -165,9 +136,9 @@ export function RootLayout() {
             <div className="relative">
               <button
                 onClick={() => setNotifOpen(!notifOpen)}
-                className={`relative p-2 rounded-xl transition-colors ${notifOpen ? "bg-indigo-50" : "hover:bg-gray-50"}`}
+                className="relative p-2 rounded-xl hover:bg-gray-50 transition-colors"
               >
-                <Bell className={`w-5 h-5 ${notifOpen ? "text-indigo-600" : "text-gray-500"}`} />
+                <Bell className="w-5 h-5 text-gray-500" />
                 {unreadCount > 0 && (
                   <span className="absolute top-1 right-1 min-w-[16px] h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center px-0.5 animate-pulse">
                     {unreadCount}
@@ -227,9 +198,18 @@ export function RootLayout() {
               )}
             </div>
 
-            {/* Header avatar */}
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white text-[13px] font-semibold ml-1">
-              M
+            {/* Header user */}
+            <div className="flex items-center gap-2.5 pl-2 ml-1 border-l border-gray-100">
+              <div className="relative">
+                <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-[13px] font-semibold">
+                  M
+                </div>
+                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-white rounded-full" />
+              </div>
+              <div className="hidden sm:block">
+                <p className="text-[13px] font-semibold text-gray-900 leading-tight">Maria</p>
+                <p className="text-[11px] text-gray-400">Family Admin</p>
+              </div>
             </div>
           </div>
         </header>
