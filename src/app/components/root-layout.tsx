@@ -15,11 +15,11 @@ import { useHousehold } from "./household-context";
 import { LogoText } from "./logo";
 
 const navItems = [
-  { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard", color: "text-indigo-600" },
-  { to: "/dashboard/chores", icon: ClipboardList, label: "Chores", color: "text-violet-600" },
-  { to: "/dashboard/grocery", icon: ShoppingCart, label: "Grocery", color: "text-emerald-600" },
-  { to: "/dashboard/bills", icon: Receipt, label: "Bills", color: "text-amber-600" },
-  { to: "/dashboard/members", icon: Users, label: "Members", color: "text-sky-600" },
+  { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+  { to: "/dashboard/chores", icon: ClipboardList, label: "Chores" },
+  { to: "/dashboard/grocery", icon: ShoppingCart, label: "Grocery" },
+  { to: "/dashboard/bills", icon: Receipt, label: "Bills" },
+  { to: "/dashboard/members", icon: Users, label: "Members" },
 ];
 
 const notifTypeConfig = {
@@ -98,7 +98,7 @@ export function RootLayout() {
                         : "bg-gray-100 group-hover:bg-gray-200"
                     }`}
                   >
-                    <item.icon className={`w-4 h-4 ${isActive ? "text-white" : item.color}`} />
+                    <item.icon className={`w-4 h-4 ${isActive ? "text-white" : "text-gray-500"}`} />
                   </span>
                   <span>{item.label}</span>
                   {isActive && (
