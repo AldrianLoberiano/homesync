@@ -67,45 +67,38 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Welcome banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 p-6 text-white shadow-lg shadow-indigo-200/50">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute -top-8 -right-8 w-48 h-48 rounded-full bg-white/20" />
-          <div className="absolute -bottom-12 -left-4 w-56 h-56 rounded-full bg-white/10" />
-        </div>
-        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <Sparkles className="w-4 h-4 text-indigo-200" />
-              <span className="text-[12px] text-indigo-200 uppercase tracking-wide">March 9, 2026</span>
-            </div>
-            <h2 className="text-[22px] font-semibold">{greeting}, Maria! 👋</h2>
-            <p className="text-indigo-200 text-[13px] mt-1">
-              {pendingChores > 0
-                ? `You have ${pendingChores} pending chore${pendingChores > 1 ? "s" : ""} and ${unpaidBills.length} unpaid bill${unpaidBills.length !== 1 ? "s" : ""} today.`
-                : "All caught up! Great work keeping the household running."}
-            </p>
+      <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2 mb-1">
+            <Sparkles className="w-4 h-4 text-gray-400" />
+            <span className="text-[12px] text-gray-400 uppercase tracking-wide">March 9, 2026</span>
           </div>
-          <div className="flex items-center gap-3">
-            {/* Circular progress */}
-            <div className="relative w-16 h-16 flex-shrink-0">
-              <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
-                <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="6" />
-                <circle
-                  cx="32" cy="32" r="26" fill="none"
-                  stroke="white" strokeWidth="6"
-                  strokeDasharray={`${2 * Math.PI * 26}`}
-                  strokeDashoffset={`${2 * Math.PI * 26 * (1 - completionRate / 100)}`}
-                  strokeLinecap="round"
-                />
-              </svg>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-[13px] font-bold text-white">{completionRate}%</span>
-              </div>
+          <h2 className="text-[22px] font-semibold text-gray-900">{greeting}, Maria! 👋</h2>
+          <p className="text-gray-500 text-[13px] mt-1">
+            {pendingChores > 0
+              ? `You have ${pendingChores} pending chore${pendingChores > 1 ? "s" : ""} and ${unpaidBills.length} unpaid bill${unpaidBills.length !== 1 ? "s" : ""} today.`
+              : "All caught up! Great work keeping the household running."}
+          </p>
+        </div>
+        <div className="flex items-center gap-3 flex-shrink-0">
+          <div className="relative w-16 h-16">
+            <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="#f3f4f6" strokeWidth="6" />
+              <circle
+                cx="32" cy="32" r="26" fill="none"
+                stroke="#6366f1" strokeWidth="6"
+                strokeDasharray={`${2 * Math.PI * 26}`}
+                strokeDashoffset={`${2 * Math.PI * 26 * (1 - completionRate / 100)}`}
+                strokeLinecap="round"
+              />
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-[13px] font-bold text-gray-900">{completionRate}%</span>
             </div>
-            <div>
-              <p className="text-[11px] text-indigo-200">Completion</p>
-              <p className="text-[13px] text-white">Rate</p>
-            </div>
+          </div>
+          <div>
+            <p className="text-[11px] text-gray-400">Completion</p>
+            <p className="text-[13px] text-gray-700 font-medium">Rate</p>
           </div>
         </div>
       </div>
