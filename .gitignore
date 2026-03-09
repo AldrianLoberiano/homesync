@@ -37,3 +37,4 @@ Thumbs.db
 # Markdown docs (auto-generated / internal)
 *.md
 !README.md
+database/homesync.sql
