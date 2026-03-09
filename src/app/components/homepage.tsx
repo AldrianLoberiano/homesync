@@ -345,7 +345,7 @@ export function Homepage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="bg-white dark:bg-gray-900 rounded-3xl p-12 text-center border border-gray-100 dark:border-gray-800 shadow-xl">
             <div className="relative">
-              <Logo size={56} className="mx-auto mb-6" />
+              <Logo size={88} className="mx-auto mb-6" />
               <h2 className="text-[32px] lg:text-[40px] tracking-tight font-bold text-gray-900 dark:text-white mb-4">
                 Ready to organize your home?
               </h2>
