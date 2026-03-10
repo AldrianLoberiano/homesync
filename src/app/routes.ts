@@ -6,6 +6,7 @@ import { ChoresPage } from "./components/chores-page";
 import { GroceryPage } from "./components/grocery-page";
 import { BillsPage } from "./components/bills-page";
 import { MembersPage } from "./components/members-page";
+import { NotificationsPage } from "./components/notifications-page";
 
 export const router = createBrowserRouter([
   {
@@ -21,6 +22,7 @@ export const router = createBrowserRouter([
       { path: "grocery", Component: GroceryPage },
       { path: "bills", Component: BillsPage },
       { path: "members", Component: MembersPage },
+      { path: "notifications", Component: NotificationsPage },
     ],
   },
 ]);
