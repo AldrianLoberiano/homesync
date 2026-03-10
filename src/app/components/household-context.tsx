@@ -35,6 +35,7 @@ export interface Bill {
   category: string;
   paid: boolean;
   recurring: boolean;
+  paymentMethod?: string;
 }
 
 export interface Notification {
@@ -58,6 +59,7 @@ interface HouseholdState {
   addGroceryItem: (item: Omit<GroceryItem, "id">) => void;
   deleteGroceryItem: (id: string) => void;
   toggleBill: (id: string) => void;
+  payBill: (id: string, method: string) => void;
   addBill: (bill: Omit<Bill, "id">) => void;
   deleteBill: (id: string) => void;
   markNotificationRead: (id: string) => void;
@@ -95,20 +97,27 @@ const initialGroceryItems: GroceryItem[] = [
 ];
 
 const initialBills: Bill[] = [
-  { id: "1", name: "Electric Bill", amount: 145.50, dueDate: "2026-03-15", category: "Utilities", paid: false, recurring: true },
-  { id: "2", name: "Water Bill", amount: 62.00, dueDate: "2026-03-20", category: "Utilities", paid: false, recurring: true },
-  { id: "3", name: "Internet", amount: 79.99, dueDate: "2026-03-12", category: "Services", paid: false, recurring: true },
-  { id: "4", name: "Netflix", amount: 15.99, dueDate: "2026-03-05", category: "Entertainment", paid: true, recurring: true },
-  { id: "5", name: "Rent", amount: 1800.00, dueDate: "2026-03-01", category: "Housing", paid: true, recurring: true },
-  { id: "6", name: "Car Insurance", amount: 210.00, dueDate: "2026-03-18", category: "Insurance", paid: false, recurring: true },
+  { id: "1",  name: "Meralco Electric Bill", amount: 3500.00, dueDate: "2026-03-15", category: "Utilities",     paid: false, recurring: true },
+  { id: "2",  name: "Maynilad Water Bill",  amount: 850.00,  dueDate: "2026-03-20", category: "Utilities",     paid: false, recurring: true },
+  { id: "3",  name: "PLDT Fiber Internet",  amount: 1299.00, dueDate: "2026-03-12", category: "Services",      paid: false, recurring: true },
+  { id: "4",  name: "Netflix",              amount: 549.00,  dueDate: "2026-03-05", category: "Entertainment", paid: true,  recurring: true, paymentMethod: "GCash" },
+  { id: "5",  name: "Monthly Rent",         amount: 15000.00,dueDate: "2026-03-01", category: "Housing",       paid: true,  recurring: true, paymentMethod: "Bank Transfer" },
+  { id: "6",  name: "Car Insurance",        amount: 8500.00, dueDate: "2026-03-18", category: "Insurance",     paid: false, recurring: true },
+  { id: "7",  name: "Globe Mobile Plan",    amount: 899.00,  dueDate: "2026-03-22", category: "Services",      paid: false, recurring: true },
+  { id: "8",  name: "Spotify Premium",      amount: 179.00,  dueDate: "2026-03-10", category: "Entertainment", paid: true,  recurring: true, paymentMethod: "Maya" },
+  { id: "9",  name: "HOA Monthly Dues",     amount: 3000.00, dueDate: "2026-03-25", category: "Housing",       paid: false, recurring: true },
+  { id: "10", name: "LPG Gas Refill",       amount: 1200.00, dueDate: "2026-03-14", category: "Utilities",     paid: false, recurring: false },
+  { id: "11", name: "Cable TV (SKY)",       amount: 899.00,  dueDate: "2026-03-28", category: "Entertainment", paid: false, recurring: true },
+  { id: "12", name: "Health Insurance",     amount: 2500.00, dueDate: "2026-03-30", category: "Insurance",     paid: false, recurring: true },
 ];
 
 const initialNotifications: Notification[] = [
-  { id: "1", message: "Electric Bill due in 6 days ($145.50)", type: "warning", timestamp: "2026-03-09T08:00:00", read: false },
-  { id: "2", message: "Internet bill due in 3 days ($79.99)", type: "error", timestamp: "2026-03-09T08:00:00", read: false },
-  { id: "3", message: "Carlos added Rice and Milk to grocery list", type: "info", timestamp: "2026-03-09T07:30:00", read: false },
-  { id: "4", message: "Sofia completed: Vacuum Living Room", type: "success", timestamp: "2026-03-08T18:00:00", read: true },
-  { id: "5", message: "Rent payment confirmed", type: "success", timestamp: "2026-03-01T10:00:00", read: true },
+  { id: "1", message: "Meralco Electric Bill due in 6 days (₱3,500.00)", type: "warning", timestamp: "2026-03-09T08:00:00", read: false },
+  { id: "2", message: "PLDT Internet bill due in 3 days (₱1,299.00)", type: "error",   timestamp: "2026-03-09T08:00:00", read: false },
+  { id: "3", message: "Carlos added Rice and Milk to grocery list",    type: "info",    timestamp: "2026-03-09T07:30:00", read: false },
+  { id: "4", message: "Sofia completed: Vacuum Living Room",           type: "success", timestamp: "2026-03-08T18:00:00", read: true },
+  { id: "5", message: "Monthly Rent paid via Bank Transfer (₱15,000)", type: "success", timestamp: "2026-03-01T10:00:00", read: true },
+  { id: "6", message: "Spotify Premium paid via Maya (₱179.00)",       type: "success", timestamp: "2026-03-05T09:00:00", read: true },
 ];
 
 let nextId = 100;
@@ -147,6 +156,10 @@ export function HouseholdProvider({ children }: { children: React.ReactNode }) {
     setBills((prev) => prev.map((b) => (b.id === id ? { ...b, paid: !b.paid } : b)));
   }, []);
 
+  const payBill = useCallback((id: string, method: string) => {
+    setBills((prev) => prev.map((b) => (b.id === id ? { ...b, paid: true, paymentMethod: method } : b)));
+  }, []);
+
   const addBill = useCallback((bill: Omit<Bill, "id">) => {
     setBills((prev) => [...prev, { ...bill, id: String(nextId++) }]);
   }, []);
@@ -174,6 +187,7 @@ export function HouseholdProvider({ children }: { children: React.ReactNode }) {
         addGroceryItem,
         deleteGroceryItem,
         toggleBill,
+        payBill,
         addBill,
         deleteBill,
         markNotificationRead,
