@@ -13,7 +13,18 @@ import {
   Home,
   Film,
   Shield,
+  Smartphone,
+  Banknote,
+  CreditCard,
+  X,
 } from "lucide-react";
+
+const PAYMENT_METHODS = [
+  { id: "GCash",         label: "GCash",         icon: Smartphone, color: "text-blue-600",   bg: "bg-blue-50",    border: "border-blue-200",   active: "ring-blue-400 border-blue-400" },
+  { id: "Maya",          label: "Maya",          icon: Smartphone, color: "text-green-600",  bg: "bg-green-50",   border: "border-green-200",  active: "ring-green-400 border-green-400" },
+  { id: "Cash",          label: "Cash",          icon: Banknote,   color: "text-amber-600",  bg: "bg-amber-50",   border: "border-amber-200",  active: "ring-amber-400 border-amber-400" },
+  { id: "Bank Transfer", label: "Bank Transfer", icon: CreditCard, color: "text-indigo-600", bg: "bg-indigo-50",  border: "border-indigo-200", active: "ring-indigo-400 border-indigo-400" },
+];
 
 const categoryConfig: Record<string, { icon: React.ComponentType<{ className?: string }>; color: string; bg: string }> = {
   Utilities:     { icon: Zap,       color: "text-amber-600",  bg: "bg-amber-50" },
@@ -25,9 +36,19 @@ const categoryConfig: Record<string, { icon: React.ComponentType<{ className?: s
 };
 
 export function BillsPage() {
-  const { bills, toggleBill, addBill, deleteBill } = useHousehold();
+  const { bills, toggleBill, payBill, addBill, deleteBill } = useHousehold();
   const [showAdd, setShowAdd] = useState(false);
   const [filter, setFilter] = useState<"all" | "paid" | "unpaid">("all");
+  const [payingBillId, setPayingBillId] = useState<string | null>(null);
+  const [selectedMethod, setSelectedMethod] = useState<string>("GCash");
+
+  const payingBill = bills.find((b) => b.id === payingBillId);
+
+  const handleConfirmPayment = () => {
+    if (!payingBillId) return;
+    payBill(payingBillId, selectedMethod);
+    setPayingBillId(null);
+  };
 
   const [newName, setNewName] = useState("");
   const [newAmount, setNewAmount] = useState("");
@@ -72,7 +93,7 @@ export function BillsPage() {
             <span className="text-[11px] text-gray-400 dark:text-gray-500">{paidPct}% paid</span>
           </div>
           <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">Paid</p>
-          <p className="text-[24px] font-bold text-gray-900 dark:text-white">${totalPaid.toFixed(2)}</p>
+          <p className="text-[24px] font-bold text-gray-900 dark:text-white">₱{totalPaid.toLocaleString("en-PH", { minimumFractionDigits: 2 })}</p>
           <div className="mt-2 h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
             <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${paidPct}%` }} />
           </div>
@@ -85,7 +106,7 @@ export function BillsPage() {
             <span className="text-[11px] text-red-400">{bills.filter((b) => !b.paid).length} bills</span>
           </div>
           <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">Unpaid</p>
-          <p className="text-[24px] font-bold text-gray-900 dark:text-white">${totalUnpaid.toFixed(2)}</p>
+          <p className="text-[24px] font-bold text-gray-900 dark:text-white">₱{totalUnpaid.toLocaleString("en-PH", { minimumFractionDigits: 2 })}</p>
           <div className="mt-2 h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
             <div className="h-full bg-red-400 rounded-full" style={{ width: `${100 - paidPct}%` }} />
           </div>
@@ -98,7 +119,7 @@ export function BillsPage() {
             <span className="text-[11px] text-gray-400 dark:text-gray-500">{bills.length} bills total</span>
           </div>
           <p className="text-[11px] text-gray-400 dark:text-gray-500 uppercase tracking-wide">Total</p>
-          <p className="text-[24px] font-bold text-gray-900 dark:text-white">${(totalPaid + totalUnpaid).toFixed(2)}</p>
+          <p className="text-[24px] font-bold text-gray-900 dark:text-white">₱{(totalPaid + totalUnpaid).toLocaleString("en-PH", { minimumFractionDigits: 2 })}</p>
           <div className="mt-2 h-1.5 bg-gray-100 rounded-full overflow-hidden">
             <div className="h-full bg-indigo-500 rounded-full" style={{ width: "100%" }} />
           </div>
@@ -223,10 +244,15 @@ export function BillsPage() {
 
               <div className="flex items-center gap-3 sm:gap-5 flex-shrink-0">
                 <div className="text-right">
-                  <p className="text-[20px] font-bold text-gray-900 dark:text-white">${bill.amount.toFixed(2)}</p>
+                  <p className="text-[20px] font-bold text-gray-900 dark:text-white">₱{bill.amount.toLocaleString("en-PH", { minimumFractionDigits: 2 })}</p>
                   {bill.paid ? (
                     <span className="inline-flex items-center gap-1 text-[11px] text-emerald-600 font-medium">
                       <CheckCircle2 className="w-3 h-3" /> Paid
+                      {bill.paymentMethod && (
+                        <span className="ml-1 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-semibold">
+                          {bill.paymentMethod}
+                        </span>
+                      )}
                     </span>
                   ) : isOverdue ? (
                     <span className="text-[11px] text-red-500 font-medium">Overdue</span>
@@ -239,7 +265,7 @@ export function BillsPage() {
                   )}
                 </div>
                 <button
-                  onClick={() => toggleBill(bill.id)}
+                  onClick={() => bill.paid ? toggleBill(bill.id) : setPayingBillId(bill.id)}
                   className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
                     bill.paid
                       ? "bg-emerald-100 text-emerald-600 hover:bg-emerald-200"
@@ -259,6 +285,93 @@ export function BillsPage() {
           );
         })}
       </div>
+
+      {/* Payment Method Modal */}
+      {payingBillId && payingBill && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+            onClick={() => setPayingBillId(null)}
+          />
+
+          {/* Modal */}
+          <div className="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-800 w-full max-w-md p-6 space-y-5">
+            {/* Header */}
+            <div className="flex items-start justify-between">
+              <div>
+                <h3 className="text-[16px] font-semibold text-gray-900 dark:text-white">Mark as Paid</h3>
+                <p className="text-[12px] text-gray-400 mt-0.5">Choose how you paid this bill</p>
+              </div>
+              <button
+                onClick={() => setPayingBillId(null)}
+                className="w-8 h-8 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center justify-center text-gray-400 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Bill summary */}
+            <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <p className="text-[14px] font-semibold text-gray-900 dark:text-white">{payingBill.name}</p>
+                <p className="text-[12px] text-gray-400 mt-0.5">Due {payingBill.dueDate}</p>
+              </div>
+              <p className="text-[20px] font-bold text-gray-900 dark:text-white">
+                &#x20B1;{payingBill.amount.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
+              </p>
+            </div>
+
+            {/* Payment methods */}
+            <div>
+              <p className="text-[12px] text-gray-400 uppercase tracking-wide mb-3">Payment Method</p>
+              <div className="grid grid-cols-2 gap-3">
+                {PAYMENT_METHODS.map((method) => {
+                  const Icon = method.icon;
+                  const isActive = selectedMethod === method.id;
+                  return (
+                    <button
+                      key={method.id}
+                      onClick={() => setSelectedMethod(method.id)}
+                      className={`flex items-center gap-3 p-3.5 rounded-xl border-2 transition-all ${
+                        isActive
+                          ? `${method.bg} ${method.active} ring-2`
+                          : `bg-white dark:bg-gray-800 ${method.border} hover:${method.bg}`
+                      }`}
+                    >
+                      <div className={`w-9 h-9 rounded-lg ${method.bg} flex items-center justify-center flex-shrink-0`}>
+                        <Icon className={`w-4 h-4 ${method.color}`} />
+                      </div>
+                      <span className={`text-[13px] font-medium ${isActive ? method.color : "text-gray-700 dark:text-gray-200"}`}>
+                        {method.label}
+                      </span>
+                      {isActive && (
+                        <CheckCircle2 className={`w-4 h-4 ml-auto flex-shrink-0 ${method.color}`} />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex gap-3 pt-1">
+              <button
+                onClick={() => setPayingBillId(null)}
+                className="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-[13px] text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-medium"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleConfirmPayment}
+                className="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-semibold transition-colors shadow-sm shadow-emerald-200"
+              >
+                Confirm Payment
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
