@@ -84,9 +84,13 @@ export function BillsPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div>
-        <h1 className="text-[22px] font-bold text-gray-900 dark:text-white">Bills</h1>
-        <p className="text-[13px] text-gray-400 dark:text-gray-500 mt-0.5">Track, manage, and pay your household bills on time.</p>
+      <div className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-amber-500 to-orange-500 p-6 text-white shadow-lg">
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 80% 50%, white 0%, transparent 60%)' }} />
+        <div className="relative z-10">
+          <p className="text-[11px] uppercase tracking-widest text-amber-100 mb-1">Household</p>
+          <h1 className="text-[26px] font-bold leading-tight">Bills</h1>
+          <p className="text-[13px] text-amber-100 mt-1">Track, manage, and pay your household bills on time.</p>
+        </div>
       </div>
 
       {/* Summary cards */}
