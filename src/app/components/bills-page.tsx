@@ -84,12 +84,12 @@ export function BillsPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-slate-700 to-slate-800 p-6 text-white shadow-lg">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 80% 50%, white 0%, transparent 60%)' }} />
+      <div className="relative rounded-2xl overflow-hidden bg-white dark:bg-gradient-to-r dark:from-slate-700 dark:to-slate-800 border border-gray-100 dark:border-transparent p-6 shadow-sm dark:shadow-lg">
+        <div className="absolute inset-0 opacity-10 dark:block hidden" style={{ backgroundImage: 'radial-gradient(circle at 80% 50%, white 0%, transparent 60%)' }} />
         <div className="relative z-10">
-          <p className="text-[11px] uppercase tracking-widest text-slate-300 mb-1">Household</p>
-          <h1 className="text-[26px] font-bold leading-tight">Bills</h1>
-          <p className="text-[13px] text-slate-200 mt-1">Track, manage, and pay your household bills on time.</p>
+          <p className="text-[11px] uppercase tracking-widest text-slate-400 dark:text-slate-300 mb-1">Household</p>
+          <h1 className="text-[26px] font-bold leading-tight text-gray-900 dark:text-white">Bills</h1>
+          <p className="text-[13px] text-slate-500 dark:text-slate-200 mt-1">Track, manage, and pay your household bills on time.</p>
         </div>
       </div>
 
