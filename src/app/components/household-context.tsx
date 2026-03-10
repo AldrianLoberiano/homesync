@@ -15,6 +15,7 @@ export interface Chore {
   completed: boolean;
   dueDate: string;
   category: string;
+  completedDate?: string;
 }
 
 export interface GroceryItem {
@@ -76,13 +77,15 @@ const initialMembers: FamilyMember[] = [
 
 const initialChores: Chore[] = [
   { id: "1", title: "Wash Dishes", assignedTo: "3", schedule: "daily", completed: false, dueDate: "2026-03-09", category: "Kitchen" },
-  { id: "2", title: "Vacuum Living Room", assignedTo: "4", schedule: "weekly", completed: true, dueDate: "2026-03-08", category: "Living Room" },
+  { id: "2", title: "Vacuum Living Room", assignedTo: "4", schedule: "weekly", completed: true, dueDate: "2026-03-08", category: "Living Room", completedDate: "2026-03-09" },
   { id: "3", title: "Do Laundry", assignedTo: "1", schedule: "weekly", completed: false, dueDate: "2026-03-10", category: "Laundry" },
   { id: "4", title: "Take Out Trash", assignedTo: "2", schedule: "daily", completed: false, dueDate: "2026-03-09", category: "General" },
   { id: "5", title: "Clean Bathroom", assignedTo: "3", schedule: "weekly", completed: false, dueDate: "2026-03-11", category: "Bathroom" },
-  { id: "6", title: "Mow the Lawn", assignedTo: "2", schedule: "monthly", completed: true, dueDate: "2026-03-07", category: "Outdoors" },
+  { id: "6", title: "Mow the Lawn", assignedTo: "2", schedule: "monthly", completed: true, dueDate: "2026-03-07", category: "Outdoors", completedDate: "2026-03-07" },
   { id: "7", title: "Organize Pantry", assignedTo: "1", schedule: "monthly", completed: false, dueDate: "2026-03-15", category: "Kitchen" },
-  { id: "8", title: "Wipe Kitchen Counters", assignedTo: "4", schedule: "daily", completed: true, dueDate: "2026-03-09", category: "Kitchen" },
+  { id: "8", title: "Wipe Kitchen Counters", assignedTo: "4", schedule: "daily", completed: true, dueDate: "2026-03-09", category: "Kitchen", completedDate: "2026-03-09" },
+  { id: "9", title: "Mop the Floor", assignedTo: "1", schedule: "weekly", completed: true, dueDate: "2026-03-09", category: "Living Room", completedDate: "2026-03-09" },
+  { id: "10", title: "Clean Bathroom Sink", assignedTo: "2", schedule: "daily", completed: true, dueDate: "2026-03-09", category: "Bathroom", completedDate: "2026-03-09" },
 ];
 
 const initialGroceryItems: GroceryItem[] = [
@@ -129,7 +132,15 @@ export function HouseholdProvider({ children }: { children: React.ReactNode }) {
   const [notifications, setNotifications] = useState(initialNotifications);
 
   const toggleChore = useCallback((id: string) => {
-    setChores((prev) => prev.map((c) => (c.id === id ? { ...c, completed: !c.completed } : c)));
+    setChores((prev) => prev.map((c) => {
+      if (c.id !== id) return c;
+      const nowCompleted = !c.completed;
+      return {
+        ...c,
+        completed: nowCompleted,
+        completedDate: nowCompleted ? new Date().toISOString().split("T")[0] : undefined,
+      };
+    }));
   }, []);
 
   const addChore = useCallback((chore: Omit<Chore, "id">) => {
