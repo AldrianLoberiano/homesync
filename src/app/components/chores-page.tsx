@@ -46,9 +46,13 @@ export function ChoresPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div>
-        <h1 className="text-[22px] font-bold text-gray-900 dark:text-white">Chores</h1>
-        <p className="text-[13px] text-gray-400 dark:text-gray-500 mt-0.5">Assign and track household tasks for every member.</p>
+      <div className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-indigo-600 to-violet-600 p-6 text-white shadow-lg">
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 80% 50%, white 0%, transparent 60%)' }} />
+        <div className="relative z-10">
+          <p className="text-[11px] uppercase tracking-widest text-indigo-200 mb-1">Household</p>
+          <h1 className="text-[26px] font-bold leading-tight">Chores</h1>
+          <p className="text-[13px] text-indigo-100 mt-1">Assign and track household tasks for every member.</p>
+        </div>
       </div>
 
       {/* Stats strip */}
