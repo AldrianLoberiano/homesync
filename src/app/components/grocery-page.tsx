@@ -35,6 +35,12 @@ export function GroceryPage() {
 
   return (
     <div className="space-y-6">
+      {/* Page Header */}
+      <div>
+        <h1 className="text-[22px] font-bold text-gray-900 dark:text-white">Grocery List</h1>
+        <p className="text-[13px] text-gray-400 dark:text-gray-500 mt-0.5">Keep track of everything you need to buy at the store.</p>
+      </div>
+
       {/* Summary bar */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm flex items-center gap-4">
