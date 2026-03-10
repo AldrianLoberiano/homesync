@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useHousehold } from "./household-context";
-import { Plus, Trash2, Check, Filter, CalendarClock, Repeat, TrendingUp } from "lucide-react";
+import { Plus, Trash2, Check, Filter, CalendarClock, Repeat, TrendingUp, History } from "lucide-react";
 
 export function ChoresPage() {
   const { chores, members, toggleChore, addChore, deleteChore } = useHousehold();
@@ -37,6 +37,11 @@ export function ChoresPage() {
   const completedCount = chores.filter((c) => c.completed).length;
   const completionRate = chores.length ? Math.round((completedCount / chores.length) * 100) : 0;
 
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yesterdayStr = yesterday.toISOString().split("T")[0];
+  const yesterdayCompleted = chores.filter((c) => c.completed && c.completedDate === yesterdayStr);
+
   const scheduleStyle: Record<string, { bg: string; text: string; label: string }> = {
     daily:   { bg: "bg-indigo-100", text: "text-indigo-700",  label: "Daily" },
     weekly:  { bg: "bg-amber-100",  text: "text-amber-700",   label: "Weekly" },
@@ -46,12 +51,12 @@ export function ChoresPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-indigo-600 to-violet-600 p-6 text-white shadow-lg">
+      <div className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-slate-700 to-slate-800 p-6 text-white shadow-lg">
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 80% 50%, white 0%, transparent 60%)' }} />
         <div className="relative z-10">
-          <p className="text-[11px] uppercase tracking-widest text-indigo-200 mb-1">Household</p>
+          <p className="text-[11px] uppercase tracking-widest text-slate-300 mb-1">Household</p>
           <h1 className="text-[26px] font-bold leading-tight">Chores</h1>
-          <p className="text-[13px] text-indigo-100 mt-1">Assign and track household tasks for every member.</p>
+          <p className="text-[13px] text-slate-200 mt-1">Assign and track household tasks for every member.</p>
         </div>
       </div>
 
@@ -237,6 +242,44 @@ export function ChoresPage() {
           })
         )}
       </div>
+
+      {/* Kahapon — Yesterday's History */}
+      {yesterdayCompleted.length > 0 && (
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
+          <div className="px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center gap-3">
+            <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center">
+              <History className="w-4 h-4 text-emerald-600" />
+            </div>
+            <div>
+              <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white">Kahapon</h3>
+              <p className="text-[11px] text-gray-400 dark:text-gray-500">Yesterday's completed tasks · {yesterdayStr}</p>
+            </div>
+          </div>
+          <div className="divide-y divide-gray-50 dark:divide-gray-800">
+            {yesterdayCompleted.map((chore) => {
+              const member = members.find((m) => m.id === chore.assignedTo);
+              const ss = scheduleStyle[chore.schedule];
+              return (
+                <div key={chore.id} className="flex items-center gap-4 px-5 py-3.5">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center flex-shrink-0">
+                    <Check className="w-4 h-4 text-emerald-600" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[13.5px] text-gray-400 dark:text-gray-500 line-through">{chore.title}</span>
+                    <span className={`ml-2 text-[11px] px-2 py-0.5 rounded-full font-medium ${ss?.bg} ${ss?.text}`}>{chore.category}</span>
+                  </div>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-gray-700 dark:to-gray-800 flex items-center justify-center text-[12px] font-semibold text-gray-600 dark:text-gray-300">
+                      {member?.avatar}
+                    </div>
+                    <span className="text-[12px] text-gray-500 dark:text-gray-400">{member?.name}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
