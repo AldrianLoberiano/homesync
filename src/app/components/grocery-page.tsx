@@ -36,9 +36,13 @@ export function GroceryPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div>
-        <h1 className="text-[22px] font-bold text-gray-900 dark:text-white">Grocery List</h1>
-        <p className="text-[13px] text-gray-400 dark:text-gray-500 mt-0.5">Keep track of everything you need to buy at the store.</p>
+      <div className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-emerald-500 to-teal-600 p-6 text-white shadow-lg">
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 80% 50%, white 0%, transparent 60%)' }} />
+        <div className="relative z-10">
+          <p className="text-[11px] uppercase tracking-widest text-emerald-100 mb-1">Household</p>
+          <h1 className="text-[26px] font-bold leading-tight">Grocery List</h1>
+          <p className="text-[13px] text-emerald-100 mt-1">Keep track of everything you need to buy at the store.</p>
+        </div>
       </div>
 
       {/* Summary bar */}
