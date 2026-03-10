@@ -67,15 +67,15 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Welcome banner */}
-      <div className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-slate-700 to-slate-800 p-6 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 80% 50%, white 0%, transparent 60%)' }} />
+      <div className="relative rounded-2xl overflow-hidden bg-white dark:bg-gradient-to-r dark:from-slate-700 dark:to-slate-800 border border-gray-100 dark:border-transparent p-6 shadow-sm dark:shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="absolute inset-0 opacity-10 dark:block hidden" style={{ backgroundImage: 'radial-gradient(circle at 80% 50%, white 0%, transparent 60%)' }} />
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-1">
-            <Sparkles className="w-4 h-4 text-slate-300" />
-            <span className="text-[12px] text-slate-300 uppercase tracking-wide">March 9, 2026</span>
+            <Sparkles className="w-4 h-4 text-slate-400 dark:text-slate-300" />
+            <span className="text-[12px] text-slate-400 dark:text-slate-300 uppercase tracking-wide">March 9, 2026</span>
           </div>
-          <h2 className="text-[22px] font-semibold text-white">{greeting}, Maria! 👋</h2>
-          <p className="text-slate-200 text-[13px] mt-1">
+          <h2 className="text-[22px] font-semibold text-gray-900 dark:text-white">{greeting}, Maria! 👋</h2>
+          <p className="text-slate-500 dark:text-slate-200 text-[13px] mt-1">
             {pendingChores > 0
               ? `You have ${pendingChores} pending chore${pendingChores > 1 ? "s" : ""} and ${unpaidBills.length} unpaid bill${unpaidBills.length !== 1 ? "s" : ""} today.`
               : "All caught up! Great work keeping the household running."}
@@ -84,22 +84,23 @@ export function Dashboard() {
         <div className="relative z-10 flex items-center gap-3 flex-shrink-0">
           <div className="relative w-16 h-16">
             <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
-              <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="6" />
+              <circle cx="32" cy="32" r="26" fill="none" stroke="#e2e8f0" className="dark:stroke-white/20" strokeWidth="6" />
               <circle
                 cx="32" cy="32" r="26" fill="none"
-                stroke="white" strokeWidth="6"
+                stroke="#334155" className="dark:stroke-white"
+                strokeWidth="6"
                 strokeDasharray={`${2 * Math.PI * 26}`}
                 strokeDashoffset={`${2 * Math.PI * 26 * (1 - completionRate / 100)}`}
                 strokeLinecap="round"
               />
             </svg>
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-[13px] font-bold text-white">{completionRate}%</span>
+              <span className="text-[13px] font-bold text-gray-900 dark:text-white">{completionRate}%</span>
             </div>
           </div>
           <div>
-            <p className="text-[11px] text-slate-300">Completion</p>
-            <p className="text-[13px] text-white font-medium">Rate</p>
+            <p className="text-[11px] text-slate-400 dark:text-slate-300">Completion</p>
+            <p className="text-[13px] text-gray-700 dark:text-white font-medium">Rate</p>
           </div>
         </div>
       </div>
