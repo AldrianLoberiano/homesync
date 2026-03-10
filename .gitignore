@@ -38,3 +38,4 @@ Thumbs.db
 *.md
 !README.md
 database/homesync.sql
+homesync_schema.sql
