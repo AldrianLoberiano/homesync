@@ -74,7 +74,6 @@ export function RootLayout() {
           <NavLink to="/" className="flex items-center gap-2">
             <LogoText />
           </NavLink>
-          <p className="text-[11px] text-gray-400 mt-0.5">Household Management</p>
         </div>
 
         {/* Nav group label */}
