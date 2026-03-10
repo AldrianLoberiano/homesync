@@ -243,7 +243,7 @@ export function ChoresPage() {
         )}
       </div>
 
-      {/* Kahapon — Yesterday's History */}
+      {/* Performed Yesterday — History */}
       {yesterdayCompleted.length > 0 && (
         <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
           <div className="px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center gap-3">
@@ -251,8 +251,8 @@ export function ChoresPage() {
               <History className="w-4 h-4 text-emerald-600" />
             </div>
             <div>
-              <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white">Kahapon</h3>
-              <p className="text-[11px] text-gray-400 dark:text-gray-500">Yesterday's completed tasks · {yesterdayStr}</p>
+              <h3 className="text-[14px] font-semibold text-gray-900 dark:text-white">Performed Yesterday</h3>
+              <p className="text-[11px] text-gray-400 dark:text-gray-500">Tasks completed yesterday · {yesterdayStr}</p>
             </div>
           </div>
           <div className="divide-y divide-gray-50 dark:divide-gray-800">
