@@ -135,7 +135,7 @@ export function Dashboard() {
           iconBg="bg-amber-100"
           iconColor="text-amber-600"
           label="Bills Due"
-          value={`$${totalBillsDue.toFixed(0)}`}
+          value={`₱${totalBillsDue.toLocaleString("en-PH", { minimumFractionDigits: 0 })}`}
           sub={`${unpaidBills.length} unpaid`}
           subColor="text-red-500"
           progress={bills.length ? Math.round((bills.filter((b) => b.paid).length / bills.length) * 100) : 0}
@@ -207,13 +207,13 @@ export function Dashboard() {
                       <Cell key={index} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(val: number) => `$${val.toFixed(2)}`} contentStyle={{ borderRadius: 10, fontSize: 12 }} />
+                  <Tooltip formatter={(val: number) => `₱${val.toLocaleString("en-PH", { minimumFractionDigits: 2 })}`} contentStyle={{ borderRadius: 10, fontSize: 12 }} />
                 </PieChart>
               </ResponsiveContainer>
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                 <p className="text-[11px] text-gray-400">Total</p>
                 <p className="text-[15px] font-semibold text-gray-900">
-                  ${bills.reduce((s, b) => s + b.amount, 0).toFixed(0)}
+                  &#x20B1;{bills.reduce((s, b) => s + b.amount, 0).toLocaleString("en-PH", { minimumFractionDigits: 0 })}
                 </p>
               </div>
             </div>
@@ -225,7 +225,7 @@ export function Dashboard() {
                     style={{ backgroundColor: COLORS[i % COLORS.length] }}
                   />
                 <span className="text-[12px] text-gray-600 dark:text-gray-400 flex-1 truncate">{item.name}</span>
-                  <span className="text-[12px] font-medium text-gray-900 dark:text-white">${item.value.toFixed(0)}</span>
+                  <span className="text-[12px] font-medium text-gray-900 dark:text-white">₱{item.value.toLocaleString("en-PH", { minimumFractionDigits: 0 })}</span>
                 </div>
               ))}
             </div>
@@ -276,7 +276,7 @@ export function Dashboard() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-[13px] font-semibold text-gray-900 dark:text-white">${bill.amount.toFixed(0)}</p>
+                <p className="text-[13px] font-semibold text-gray-900 dark:text-white">₱{bill.amount.toLocaleString("en-PH", { minimumFractionDigits: 0 })}</p>
                     <p className={`text-[10px] font-medium ${urgency === "urgent" ? "text-red-500" : urgency === "soon" ? "text-amber-600" : "text-gray-400"}`}>
                       {daysUntil <= 0 ? "Overdue" : `${daysUntil}d left`}
                     </p>
