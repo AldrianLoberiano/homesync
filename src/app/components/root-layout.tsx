@@ -67,8 +67,7 @@ export function RootLayout() {
         }`}
       >
         {/* Sidebar header */}
-        <div className="relative px-5 py-5 border-b border-gray-100 dark:border-gray-800 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-red-600 to-red-600 opacity-[0.06]" />
+        <div className="px-5 py-5 border-b border-gray-100 dark:border-gray-800">
           <NavLink to="/" className="flex items-center gap-2">
             <LogoText />
           </NavLink>
