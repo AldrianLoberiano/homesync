@@ -1,4 +1,4 @@
-import { Outlet, NavLink, useLocation } from "react-router";
+import { Outlet, NavLink } from "react-router";
 import {
   LayoutDashboard,
   ClipboardList,
@@ -11,6 +11,11 @@ import {
   Home,
   Moon,
   Sun,
+  ArrowRight,
+  AlertTriangle,
+  CheckCircle2,
+  Info,
+  XCircle,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useHousehold } from "./household-context";
@@ -25,35 +30,28 @@ const navItems = [
 ];
 
 const notifTypeConfig = {
-  warning: { dot: "bg-amber-400", bg: "bg-amber-50", label: "Warning" },
-  error: { dot: "bg-red-500", bg: "bg-red-50", label: "Alert" },
-  success: { dot: "bg-emerald-500", bg: "bg-emerald-50", label: "Done" },
-  info: { dot: "bg-blue-500", bg: "bg-blue-50", label: "Info" },
+  warning: { dot: "bg-amber-400",   bg: "bg-amber-50 dark:bg-amber-900/20",   icon: AlertTriangle,  iconColor: "text-amber-600",  badge: "bg-amber-100 text-amber-700",   label: "Warning" },
+  error:   { dot: "bg-red-500",     bg: "bg-red-50 dark:bg-red-900/20",       icon: XCircle,        iconColor: "text-red-600",    badge: "bg-red-100 text-red-700",       label: "Alert" },
+  success: { dot: "bg-emerald-500", bg: "bg-emerald-50 dark:bg-emerald-900/20",icon: CheckCircle2,   iconColor: "text-emerald-600",badge: "bg-emerald-100 text-emerald-700",label: "Done" },
+  info:    { dot: "bg-blue-500",    bg: "bg-blue-50 dark:bg-blue-900/20",      icon: Info,           iconColor: "text-blue-600",   badge: "bg-blue-100 text-blue-700",     label: "Info" },
 } as const;
 
 export function RootLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem("darkMode") === "true");
+  const [selectedNotif, setSelectedNotif] = useState<typeof notifications[number] | null>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
     localStorage.setItem("darkMode", String(darkMode));
   }, [darkMode]);
   const { notifications, markNotificationRead } = useHousehold();
-  const location = useLocation();
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
-  const activeNav = navItems.find(
-    (item) =>
-      item.to === location.pathname ||
-      (item.to !== "/dashboard" && location.pathname.startsWith(item.to))
-  );
-  const pageTitle = activeNav?.label || "Dashboard";
-
   return (
-    <div className="flex h-full bg-[#f4f5f9] dark:bg-gray-950">
+    <div className="flex h-screen bg-[#f4f5f9] dark:bg-gray-950 overflow-hidden">
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
@@ -120,7 +118,7 @@ export function RootLayout() {
       </aside>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
         {/* Top bar */}
         <header className="bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 px-4 lg:px-8 py-3.5 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
@@ -130,12 +128,6 @@ export function RootLayout() {
             >
               <Menu className="w-5 h-5 text-gray-600 dark:text-gray-400" />
             </button>
-            <div>
-              <h2 className="text-[17px] font-semibold text-gray-900 dark:text-white leading-tight">{pageTitle}</h2>
-              <p className="text-[11px] text-gray-400 dark:text-gray-500 hidden sm:block">
-                {new Date("2026-03-09").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
-              </p>
-            </div>
           </div>
 
           <div className="flex items-center gap-2">
@@ -198,7 +190,11 @@ export function RootLayout() {
                             className={`w-full text-left px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${
                               !n.read ? "bg-red-50/20 dark:bg-red-900/10" : ""
                             }`}
-                            onClick={() => markNotificationRead(n.id)}
+                            onClick={() => {
+                              setSelectedNotif(n);
+                              markNotificationRead(n.id);
+                              setNotifOpen(false);
+                            }}
                           >
                             <div className="flex items-start gap-3">
                               <div className={`mt-0.5 w-6 h-6 rounded-lg ${cfg.bg} flex items-center justify-center flex-shrink-0`}>
@@ -219,6 +215,15 @@ export function RootLayout() {
                           </button>
                         );
                       })}
+                    </div>
+                    <div className="px-4 py-3 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/50">
+                      <NavLink
+                        to="/dashboard/notifications"
+                        onClick={() => setNotifOpen(false)}
+                        className="flex items-center justify-center gap-1.5 text-[12px] text-indigo-600 font-medium hover:underline"
+                      >
+                        View all notifications <ArrowRight className="w-3 h-3" />
+                      </NavLink>
                     </div>
                   </div>
                 </>
@@ -242,10 +247,58 @@ export function RootLayout() {
         </header>
 
         {/* Page content */}
-        <main className="flex-1 overflow-y-auto p-4 lg:p-8 dark:bg-gray-950">
+        <main className="flex-1 overflow-y-auto p-4 lg:p-8">
           <Outlet />
         </main>
       </div>
+
+      {/* Notification detail modal */}
+      {selectedNotif && (() => {
+        const cfg = notifTypeConfig[selectedNotif.type];
+        const Icon = cfg.icon;
+        return (
+          <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+            <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setSelectedNotif(null)} />
+            <div className="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-800 w-full max-w-md p-6 space-y-4">
+              {/* Header */}
+              <div className="flex items-start justify-between">
+                <div className="flex items-center gap-3">
+                  <div className={`w-10 h-10 rounded-xl ${cfg.bg} flex items-center justify-center flex-shrink-0`}>
+                    <Icon className={`w-5 h-5 ${cfg.iconColor}`} />
+                  </div>
+                  <div>
+                    <span className={`text-[11px] px-2 py-0.5 rounded-full font-semibold ${cfg.badge}`}>{cfg.label}</span>
+                    <p className="text-[11px] text-gray-400 mt-0.5">
+                      {new Date(selectedNotif.timestamp).toLocaleString("en-PH", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" })}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setSelectedNotif(null)}
+                  className="w-8 h-8 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center justify-center text-gray-400 transition-colors flex-shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Message */}
+              <div className={`rounded-xl p-4 ${cfg.bg}`}>
+                <p className="text-[14px] text-gray-800 dark:text-gray-100 leading-relaxed">{selectedNotif.message}</p>
+              </div>
+
+              {/* Footer */}
+              <div className="flex justify-end">
+                <button
+                  onClick={() => setSelectedNotif(null)}
+                  className="px-5 py-2 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-[13px] font-medium hover:opacity-90 transition-opacity"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
